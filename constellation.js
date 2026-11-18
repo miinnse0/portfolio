@@ -4,7 +4,8 @@
   ['A-POC ABLE Matsuyama Project','Issey Miyake','2026','Exhibition / New York'],
   ['Flagship Opening Promotion','Issey Miyake','2026','Retail / New York'],
   ['Willy the Feast','Willy Chavarria','2025','Dinner / New York'],
-  ['Heliot Emil New York Flagship','Heliot Emil','2025','Retail / New York']
+  ['Heliot Emil New York Flagship','Heliot Emil','2025','Retail / New York'],
+  ['Burberry The Mark Hotel Takeover','Burberry','2026','Experiential / New York']
  ];
  // Coordinates retain the supplied 1536 × 1024 composition.
  const galleryCuts={
@@ -76,7 +77,8 @@
   [960,533,111,68,'spatial',4,0,-1],[1319,606,101,67,'photography',2,.5,-3],
   [712,702,49,33,'research',3,1,0],[1056,732,66,42,'research',5,.6,0],
   [1195,712,133,105,'spatial',5,0,4],[932,813,52,53,'photography',5,1.4,0],
-  [343,816,62,49,'research',4,.3,0],[524,832,39,38,'research',1,1.7,0]
+  [343,816,62,49,'research',4,.3,0],[524,832,39,38,'research',1,1.7,0],
+  [785,468,105,131,'spatial',6,0,-2]
  ];
  const pageNames={spatial:'Spatial Design',photography:'Photography',research:'Research'};
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -93,6 +95,7 @@
   const mobileOccupied=mobileNodePositions.map(([x,y])=>({x,y,halfWidth:120,halfHeight:90}));
   const cards=positions.map(([x,y,w,h,cat,n,blur,rotation],i)=>{
    const [assetKey,title]=galleryCuts[i]||[`${cat}-${n}`,cat==='spatial'?projects[n-1][0]:`${pageNames[cat]} — ${String(n).padStart(2,'0')}`];
+   const imageSrc=cat==='spatial'&&n===6?'assets/burberry/3.jpg':`assets/home-previews/${assetKey}.webp`;
    let surface='';
    if(spherePreview){
     const u=(x+w/2-768)/768,v=(y+h/2-512)/512;
@@ -123,7 +126,7 @@
     if(nearest){x=nearest.x-w/2;y=nearest.y-h/2;}
     mobileOccupied.push({x:x+w/2,y:y+h/2,halfWidth,halfHeight});
    }
-   return `<div class="photo-orbit" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;--gather-x:${worldWidth/2-x-w/2}px;--gather-y:${worldHeight/2-y-h/2}px;--float-x:${4+(i%4)*2}px;--float-y:${6+(i%5)*2}px;--float-duration:${(17+(i%7)*2)/(1.15*1.15)}s;--float-delay:-${i*.93}s">${surface}<button class="float-photo ${i===19?'featured':''}" data-card="${i}" data-photo-category="${cat}" aria-label="Enlarge ${esc(title)}" style="--blur:${blur}px;--rotation:${rotation}deg;--opacity:${blur>1?.78:1}"><img src="assets/home-previews/${assetKey}.webp" alt="${esc(title)}" draggable="false" decoding="async"></button>${surface?'</div>':''}</div>`;
+   return `<div class="photo-orbit" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;--gather-x:${worldWidth/2-x-w/2}px;--gather-y:${worldHeight/2-y-h/2}px;--float-x:${4+(i%4)*2}px;--float-y:${6+(i%5)*2}px;--float-duration:${(17+(i%7)*2)/(1.15*1.15)}s;--float-delay:-${i*.93}s">${surface}<button class="float-photo ${i===19?'featured':''}" data-card="${i}" data-photo-category="${cat}" aria-label="Enlarge ${esc(title)}" style="--blur:${blur}px;--rotation:${rotation}deg;--opacity:${blur>1?.78:1}"><img src="${imageSrc}" alt="${esc(title)}" draggable="false" decoding="async"></button>${surface?'</div>':''}</div>`;
   }).join('');
   const nodes=[['Spatial','Spatial Design',175,368,'#D9392F'],['Photography','Photography',1123,220,'#FACF4F'],['Research','Research',443,749,'#34984B'],['About','About',1063,843,'#47579D']].map(([label,page,x,y,color],i)=>{[x,y]=(mobileLayout?mobileNodePositions:nodePositions)[i];return `<button class="category-node" ${label==='About'?'data-page="About"':`data-category="${label.toLowerCase()}" aria-pressed="false"`} aria-label="${label}" style="left:${x-26}px;top:${y-26}px;--node-color:${color}"><span class="node-disc" aria-hidden="true"></span><span class="node-label" aria-hidden="true">${label}</span></button>`;}).join('');
   return `<section class="constellation ${mobileLayout?'mobile-map':''}" aria-label="Portfolio constellation — drag to explore; use controls to zoom" tabindex="0"><div class="constellation-stage" style="width:${worldWidth}px;height:${worldHeight}px"><img class="constellation-lines" src="constellation-lines.svg" alt=""><svg class="category-connections" viewBox="0 0 ${worldWidth} ${worldHeight}" aria-hidden="true"></svg>${spherePreview?sphereMeridians:''}${cards}${nodes}</div><div class="constellation-help">Drag / swipe to explore</div><div class="constellation-controls"><span class="zoom-copy">Scroll to zoom</span><button data-zoom="out" aria-label="Zoom out">−</button><button data-zoom="reset" class="reset" aria-label="Reset view">Reset</button><button data-zoom="in" aria-label="Zoom in">+</button></div></section>`;

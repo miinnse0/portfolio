@@ -120,14 +120,14 @@ const researchCategories=['Fashion','Spatial','Community','Print'];
 let page='Home',item=1;
 const saved=window.openai?.widgetState?.modelContent;
 const pages=['Home','About','Spatial Design','Photography','Research'];
-if(saved && [...pages,'project','series'].includes(saved.page)){page=saved.page;item=Math.max(1,Math.min(saved.page==='series'?2:5,Number(saved.item)||1));}
+if(saved && [...pages,'project','series'].includes(saved.page)){page=saved.page;item=Math.max(1,Math.min(saved.page==='series'?2:6,Number(saved.item)||1));}
 // Keep section and project navigation in the browser history.
 const routeNames={'Home':'home','Spatial Design':'spatial','Photography':'photography','Research':'research','About':'about','project':'project','series':'series'};
 function readRoute(){
  const parts=location.hash.slice(1).split('/');
  const name=Object.keys(routeNames).find(key=>routeNames[key]===parts[0]);
  if(!name)return null;
- return {page:name,item:Math.max(1,Math.min(name==='series'?2:5,Number(parts[1])||1))};
+ return {page:name,item:Math.max(1,Math.min(name==='series'?2:6,Number(parts[1])||1))};
 }
 function routeKey(){return routeNames[page]+((page==='project'||page==='series')?'/'+item:'');}
 const initialRoute=readRoute();
@@ -177,8 +177,8 @@ if(page==='Home')html=window.createConstellation()+"<template id=\"constellation
 if(page==='About')html='<section class="about-page" aria-label="About Minseo Kim"><h1 class="about-heading">About</h1><ul class="about-experience" aria-label="Experience"><li>Bureau Betak. Design Assistant. 2026 - Present</li><li>Komune Space. Event Design Production Lead. 2026</li><li>Issey Miyake. Creative VMD Coordinator. 2025 - 2026</li><li>Telfar. Design Development Intern. 2025</li><li>Bad Binch Tong Tong. Design Assistant. 2024</li><li>Willy Chavarria. Design Assistant. 2023</li></ul><p class="about-statement">I am building community throughout my life in various approach.</p></section>';
 if(page==='Spatial Design'){
 html='';
-if(settings.index==='List')html+='<div class="row rowhead meta"><span>No.</span><span>Project</span><span class="type">Type</span><span>Year</span></div>'+[1,2,3,4,5].map(n=>`<button class="row" data-detail="${n}"><span class="thumb">0${n}</span><span>Project title ${String(n).padStart(2,'0')}</span><span class="type muted">Project type</span><span class="muted">YYYY</span></button>`).join('');
-else html='<div class="gallery">'+[1,2,3,4,5].map(n=>`<button class="tile" data-detail="${n}">${box('Project image '+n)}<span class="caption"><span>Project title 0${n}</span><span class="meta">YYYY</span></span></button>`).join('')+'</div>';
+if(settings.index==='List')html+='<div class="row rowhead meta"><span>No.</span><span>Project</span><span class="type">Type</span><span>Year</span></div>'+[1,2,3,4,5,6].map(n=>`<button class="row" data-detail="${n}"><span class="thumb">0${n}</span><span>Project title ${String(n).padStart(2,'0')}</span><span class="type muted">Project type</span><span class="muted">YYYY</span></button>`).join('');
+else html='<div class="gallery">'+[1,2,3,4,5,6].map(n=>`<button class="tile" data-detail="${n}">${box('Project image '+n)}<span class="caption"><span>Project title 0${n}</span><span class="meta">YYYY</span></span></button>`).join('')+'</div>';
 }
 if(page==='Photography'){
 const photo=(image,i)=>`<figure class="photography-card"><button class="photo-open" data-photo="${image.number}" aria-label="Enlarge photograph ${image.number}"><img src="${image.preview}" srcset="${image.preview} ${image.previewWidth}w, ${image.src} ${image.width}w" sizes="(max-width:650px) 100vw, 35vw" alt="Photograph ${image.number}" width="${image.width}" height="${image.height}" decoding="async" loading="${i<4?'eager':'lazy'}" fetchpriority="${i===0?'high':'auto'}"></button><figcaption>${image.caption}</figcaption></figure>`;
@@ -210,11 +210,30 @@ if(page==='project'&&item===4){
 const photos=[...willyAssets.slice(0,5),willyAssets[6],willyAssets[5]].map((image,i)=>`<img src="${image.src}" alt="${image.alt}" width="${image.width}" height="${image.height}" decoding="async" loading="${i===0?'eager':'lazy'}" fetchpriority="${i===0?'high':'auto'}">`).join('');
 main.innerHTML=`<section class="project-intro"><h1>Willy the Feast</h1><div class="project-facts"><div><p><span class="fact-label">Type</span><br>Dinner</p><p><span class="fact-label">Location/Year</span><br>New York, 2025</p></div><div><p><span class="fact-label">Client</span><br>Willy Chavarria</p><p><span class="fact-label">Team</span><br>Myself</p></div><div class="description"><p>This dinner show reinterprets Adam Smith’s “Invisible Hand,” revealing that the true unseen forces in our lives are immigrant laborers whose dignity has long been overlooked. Through the chef’s performance and models serving the meal, dining becomes a ritual of honor. From the hardship of crossing a symbolic fence to the burst of the piñata, the evening moves from solemn reflection to vibrant celebration a tribute to the invisible hands that built our world.</p></div></div></section><div class="media-flow komune-media">${photos}</div><div class="end-nav"><button data-page="Spatial Design">Back to index</button><button data-next="project">Next project →</button></div>`;
 }
+if(page==='project'&&item===6){
+const captions=["The Mark entrance with a red check bow across the canopy", "Garland and warm lights framing the entrance beneath the check bow", "The illuminated canopy and red flag at night", "Christmas tree hung with red ribbons beside the staircase", "Two dogs on the red Mark monogram carpet", "Sidewalk cart displaying postcards beneath a red awning", "Burberry and The Mark stationery beside a place setting", "Portrait of a staff member wearing a red check scarf", "Red Burberry and The Mark pieces on a silver tray"];
+const photo=n=>{
+ const width=n===9?2200:n===7?1760:1759;
+ const height=n===9?1465:2200;
+ return `<img src="assets/burberry/${n}.jpg" alt="${captions[n-1]}" width="${width}" height="${height}" decoding="async" loading="${n===1?'eager':'lazy'}" fetchpriority="${n===1?'high':'auto'}">`;
+};
+const pair=n=>`<div class="split">${photo(n)}${photo(n+1)}</div>`;
+main.innerHTML=`<section class="project-intro"><h1>Burberry The Mark Hotel Takeover</h1><div class="project-facts">
+<div><p><span class="fact-label">Field</span><br>Experiential</p><p><span class="fact-label">Location/Year</span><br>New York, 2026</p></div>
+<div><p><span class="fact-label">Client</span><br>Burberry</p><p><span class="fact-label">Team</span><br>Bureau Betak</p></div>
+<div class="description"><p>An oversized bow in Burberry’s red House Check wrapped the entrance canopy at The Mark for the holidays. The pattern continued from the sidewalk flower carts to the doormen’s scarves and guests’ room keys.</p></div></div></section>
+<div class="media-flow komune-media">${photo(1)}${pair(2)}${pair(4)}${pair(6)}${photo(8)}${photo(9)}</div>
+<div class="end-nav"><button data-page="Spatial Design">Back to index</button><button data-next="project">Next project →</button></div>`;
+}
 if(page==='project'&&item===5){
 const photos=heliotAssets.map((image,i)=>`<img src="${image.src}" alt="${image.alt}" width="${image.width}" height="${image.height}" decoding="async" loading="${i===0?'eager':'lazy'}" fetchpriority="${i===0?'high':'auto'}">`).join('');
 main.innerHTML=`<section class="project-intro"><h1>Heliot Emil New York Flagship</h1><div class="project-facts"><div><p><span class="fact-label">Type</span><br>Retail</p><p><span class="fact-label">Location/Year</span><br>New York, 2025</p></div><div><p><span class="fact-label">Client</span><br>Heliot Emil</p><p><span class="fact-label">Team</span><br>Myself</p></div></div></section><div class="media-flow komune-media">${photos}</div><div class="end-nav"><button data-page="Spatial Design">Back to index</button><button data-next="project">Next project →</button></div>`;
 }
 if(page==='Spatial Design'){
+const sixth=main.querySelector('[data-detail="6"]');
+sixth.innerHTML=sixth.classList.contains('row')
+ ? '<span class="thumb">06</span><span>Burberry The Mark Hotel Takeover</span><span class="type">Experiential</span><span>2026</span>'
+ : '<img src="assets/burberry/1.jpg" alt="The Mark entrance with a red check bow" loading="lazy" style="width:100%;height:auto;display:block"><span class="caption"><span>Burberry The Mark Hotel Takeover</span><span>2026</span></span>';
 const fifth=main.querySelector('[data-detail="5"]');
 if(fifth){
 if(fifth.classList.contains('row'))fifth.innerHTML='<span class="thumb">05</span><span>Heliot Emil New York Flagship</span><span class="type">Retail</span><span>2025</span>';
@@ -246,8 +265,8 @@ main.querySelectorAll('.row[data-detail]').forEach(row=>{
 const title=row.children[1];
 title.classList.add('project-title-preview');
 const image=document.createElement('img');
-image.className='project-hover-image';image.src=`assets/project-cover-${row.dataset.detail}.webp`;
-image.style.setProperty('--preview-ratio',({"1": 1.7699115044247788, "2": 1.497504159733777, "3": 1.7699115044247788, "4": 1.7786561264822134, "5": 1.7769002961500493})[row.dataset.detail]);
+image.className='project-hover-image';image.src=row.dataset.detail==='6'?'assets/burberry/cover.jpg':`assets/project-cover-${row.dataset.detail}.webp`;
+image.style.setProperty('--preview-ratio',({"1": 1.7699115044247788, "2": 1.497504159733777, "3": 1.7699115044247788, "4": 1.7786561264822134, "5": 1.7769002961500493, "6": 1759/2200})[row.dataset.detail]);
 image.alt='';image.setAttribute('aria-hidden','true');image.decoding='async';
 title.append(image);
 });
@@ -366,8 +385,8 @@ enlargedPhoto.src=asset.preview;enlargedPhoto.alt=asset.alt||`Photograph ${asset
 lightbox.showModal();
 const request=++photoRequest,full=new Image();full.onload=()=>{if(lightbox.open&&request===photoRequest)enlargedPhoto.src=asset.src;};full.src=asset.src;
 });
-root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-research-reset')){researchCategory='';researchPrintProgress=0;researchPointer=null;researchPrintResumeAt=performance.now()+250;const print=main.querySelector('.research-print');if(print)print.style.setProperty('--print-reveal','0%');main.querySelector('.research-rub-zone')?.setAttribute('data-complete','false');main.querySelector('.research-content').replaceChildren();main.querySelectorAll('[data-research-category]').forEach(button=>button.setAttribute('aria-pressed','false'));return;}if(b.dataset.researchCategory){researchCategory=b.dataset.researchCategory;main.querySelectorAll('[data-research-category]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.researchCategory===researchCategory)));main.querySelector('.research-content').innerHTML=researchGallery();return;}if(b.dataset.page){page=b.dataset.page;if(page==='Research'){researchCategory='';researchPrintProgress=0;researchPointer=null;researchPrintResumeAt=performance.now()+250;}}else if(b.dataset.detail){page='project';item=Number(b.dataset.detail);}else if(b.dataset.series){page='series';item=Number(b.dataset.series);}else if(b.dataset.next||b.dataset.prev){const count=page==='project'?5:2;item=(item-1+(b.dataset.next?1:count-1))%count+1;}else return;render();if(b.dataset.next)window.scrollTo({top:0,left:0,behavior:'instant'});window.openai?.setWidgetState({modelContent:{page,item},privateContent:null}).catch(()=>{});});
-window.addEventListener('openai:set_globals',e=>{const s=e.detail?.globals?.widgetState?.modelContent;if(s&&[...pages,'project','series'].includes(s.page)){page=s.page;item=Math.max(1,Math.min(s.page==='series'?2:5,Number(s.item)||1));render();}});
+root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-research-reset')){researchCategory='';researchPrintProgress=0;researchPointer=null;researchPrintResumeAt=performance.now()+250;const print=main.querySelector('.research-print');if(print)print.style.setProperty('--print-reveal','0%');main.querySelector('.research-rub-zone')?.setAttribute('data-complete','false');main.querySelector('.research-content').replaceChildren();main.querySelectorAll('[data-research-category]').forEach(button=>button.setAttribute('aria-pressed','false'));return;}if(b.dataset.researchCategory){researchCategory=b.dataset.researchCategory;main.querySelectorAll('[data-research-category]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.researchCategory===researchCategory)));main.querySelector('.research-content').innerHTML=researchGallery();return;}if(b.dataset.page){page=b.dataset.page;if(page==='Research'){researchCategory='';researchPrintProgress=0;researchPointer=null;researchPrintResumeAt=performance.now()+250;}}else if(b.dataset.detail){page='project';item=Number(b.dataset.detail);}else if(b.dataset.series){page='series';item=Number(b.dataset.series);}else if(b.dataset.next||b.dataset.prev){const count=page==='project'?6:2;item=(item-1+(b.dataset.next?1:count-1))%count+1;}else return;render();if(b.dataset.next)window.scrollTo({top:0,left:0,behavior:'instant'});window.openai?.setWidgetState({modelContent:{page,item},privateContent:null}).catch(()=>{});});
+window.addEventListener('openai:set_globals',e=>{const s=e.detail?.globals?.widgetState?.modelContent;if(s&&[...pages,'project','series'].includes(s.page)){page=s.page;item=Math.max(1,Math.min(s.page==='series'?2:6,Number(s.item)||1));render();}});
 render();
 if(globalThis.Tweak){const t=new Tweak({container:root,onChange:render});t.addSelect(settings,'index',{label:'Spatial project index',options:['List','Grid']});t.addSlider(settings,'spacing',{label:'Text margins',min:8,max:32,unit:'px'});}
 })();

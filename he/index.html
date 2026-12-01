@@ -1,10 +1,11 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HE — Virtual Store</title><style>
-*{box-sizing:border-box}body{margin:0;background:#484744;color:white;font:15px Arial,sans-serif;overflow:hidden}main{position:fixed;inset:0;overflow:hidden}.scene{position:absolute;left:50%;top:50%;width:max(100vw,177.82dvh);aspect-ratio:3718/2091;background:url(plan.png) center/100% 100%;transform:translate(-50%,-50%);transition:transform 1.25s cubic-bezier(.22,.72,.16,1)}main{background:linear-gradient(#393836,#767570 50%,#484744)}header,footer{position:absolute;left:5vw;right:5vw;display:flex;justify-content:space-between;align-items:center;pointer-events:none}header{top:5vh;letter-spacing:.16em;font-size:12px}strong{font:italic 40px Georgia;letter-spacing:-.09em}footer{bottom:5vh;align-items:end;text-shadow:0 2px 16px #222}h1{font:normal clamp(32px,5vw,76px) Georgia;margin:0}p{margin:8px 0 0}button{cursor:pointer;color:white;border:1px solid #ffffff99;background:#252522bd;border-radius:30px;padding:11px 15px;font:inherit}button:hover,button:focus-visible{background:#fff;color:#222}.pin{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-size:13px}.in .pin{visibility:hidden}nav[hidden]{display:none}@media(max-width:600px){footer{align-items:start;flex-direction:column;gap:16px}.pin{padding:9px;font-size:12px}}@media(prefers-reduced-motion:reduce){.scene{transition:none}}
+*{box-sizing:border-box}body{margin:0;background:#484744;color:white;font:15px Arial,sans-serif;overflow:hidden}main{position:fixed;inset:0;overflow:hidden}.scene{position:absolute;left:50%;top:50%;width:max(100vw,177.82dvh);aspect-ratio:3718/2091;background:url(plan-1920.webp) center/100% 100%;transform:translate(-50%,-50%);transition:transform 1.25s cubic-bezier(.22,.72,.16,1)}main{background:linear-gradient(#393836,#767570 50%,#484744)}header,footer{position:absolute;left:5vw;right:5vw;display:flex;justify-content:space-between;align-items:center;pointer-events:none}header{top:5vh;letter-spacing:.16em;font-size:12px}strong{font:italic 40px Georgia;letter-spacing:-.09em}footer{bottom:5vh;align-items:end;text-shadow:0 2px 16px #222}h1{font:normal clamp(32px,5vw,76px) Georgia;margin:0}p{margin:8px 0 0}button{cursor:pointer;color:white;border:1px solid #ffffff99;background:#252522bd;border-radius:30px;padding:11px 15px;font:inherit}button:hover,button:focus-visible{background:#fff;color:#222}.pin{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-size:13px}.in .pin{visibility:hidden}nav[hidden]{display:none}@media(max-width:600px){footer{align-items:start;flex-direction:column;gap:16px}.pin{padding:9px;font-size:12px}}@media(prefers-reduced-motion:reduce){.scene{transition:none}}
 button{border-radius:0;background:#191918df;font:500 11px "Helvetica Neue",Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em}@media(max-aspect-ratio:3/4){.pin:last-child{transform:translate(-100%,-50%)}} svg{width:100%;height:100%;display:block}polygon{cursor:pointer;fill:transparent;stroke:none;outline:none}
+@media (min-width:1600px),(min-height:1081px),(min-resolution:1.5dppx) and (min-width:900px){.scene{background-image:url(plan-2880.webp)}}
 .scene-lighting,.surface-light,.object-haze{pointer-events:none}
 .scene-shade{fill:#141619;animation:open-scene 1.55s ease-out both}
 .lamp-cover{stroke:#55534f;stroke-width:2.2;animation:light-on 3s ease-in-out var(--delay) infinite both}
-.lamp-spill{stroke:#fff2dc;stroke-width:5;filter:url(#wall-bloom);animation:wall-spill 3s ease-in-out calc(var(--delay) + .09s) infinite both}
+.lamp-spill{stroke:#fff2dc;stroke-width:5;animation:wall-spill 3s ease-in-out calc(var(--delay) + .09s) infinite both}
 .surface-light{fill:url(#reflected-light);opacity:0;transition:opacity .32s ease-out}
 [data-room]:is(:hover,:focus-visible)+.surface-light{opacity:1}
 @keyframes open-scene{from{opacity:.33}to{opacity:0}}
@@ -85,7 +86,11 @@ nav.passage #back,nav.passage #next{display:none}
 </style><main><div class="scene"><svg viewBox="0 0 3718 2091" aria-label="Store spaces"><defs>
   <radialGradient id="marker-halo"><stop stop-color="#fff" stop-opacity=".55"/><stop offset=".42" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
   <linearGradient id="reflected-light" x2=".75" y2="1"><stop stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#f4f1e6" stop-opacity=".16"/></linearGradient>
-  <filter id="wall-bloom" x="327" y="96" width="183" height="140" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="3"/></filter>
+  <filter id="wall-bloom-0" x="327.4" y="200" width="24" height="36" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="3"/></filter>
+  <filter id="wall-bloom-1" x="365.2" y="174" width="24" height="36" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="3"/></filter>
+  <filter id="wall-bloom-2" x="404.6" y="149" width="24" height="57" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="3"/></filter>
+  <filter id="wall-bloom-3" x="444.7" y="122" width="24" height="58" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="3"/></filter>
+  <filter id="wall-bloom-4" x="484.8" y="96" width="24" height="59" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="3"/></filter>
   <radialGradient id="mist-density"><stop stop-color="#e6e6df" stop-opacity=".68"/><stop offset=".48" stop-color="#deded7" stop-opacity=".39"/><stop offset="1" stop-color="#e6e6df" stop-opacity="0"/></radialGradient>
   <!-- Local coordinates follow the floor/wall junction and the near parapet. -->
   <clipPath id="object-room-interior"><path d="M48 384L425 138 667 278 209 597 Q138 556 94 498L48 463Z"/></clipPath>
@@ -106,11 +111,11 @@ nav.passage #back,nav.passage #next{display:none}
     <stop offset=".48" stop-color="#f8ecdb" stop-opacity=".45"/>
     <stop offset="1" stop-color="#f0e6d8" stop-opacity="0"/>
   </radialGradient>
-</defs><g class="scene-lighting" aria-hidden="true"><rect class="scene-shade" width="3718" height="2091"/><g transform="scale(3.95532 3.96023)"><g style="--delay:0.1s"><path class="lamp-cover" d="M339.4 212v12"/><path class="lamp-spill" d="M339.4 212v12"/></g>
-<g style="--delay:0.31s"><path class="lamp-cover" d="M377.2 186v12"/><path class="lamp-spill" d="M377.2 186v12"/></g>
-<g style="--delay:0.53s"><path class="lamp-cover" d="M416.6 161v33"/><path class="lamp-spill" d="M416.6 161v33"/></g>
-<g style="--delay:0.76s"><path class="lamp-cover" d="M456.7 134v34"/><path class="lamp-spill" d="M456.7 134v34"/></g>
-<g style="--delay:0.99s"><path class="lamp-cover" d="M496.8 108v35"/><path class="lamp-spill" d="M496.8 108v35"/></g>
+</defs><g class="scene-lighting" aria-hidden="true"><rect class="scene-shade" width="3718" height="2091"/><g transform="scale(3.95532 3.96023)"><g style="--delay:0.1s"><path class="lamp-cover" d="M339.4 212v12"/><path class="lamp-spill" filter="url(#wall-bloom-0)" d="M339.4 212v12"/></g>
+<g style="--delay:0.31s"><path class="lamp-cover" d="M377.2 186v12"/><path class="lamp-spill" filter="url(#wall-bloom-1)" d="M377.2 186v12"/></g>
+<g style="--delay:0.53s"><path class="lamp-cover" d="M416.6 161v33"/><path class="lamp-spill" filter="url(#wall-bloom-2)" d="M416.6 161v33"/></g>
+<g style="--delay:0.76s"><path class="lamp-cover" d="M456.7 134v34"/><path class="lamp-spill" filter="url(#wall-bloom-3)" d="M456.7 134v34"/></g>
+<g style="--delay:0.99s"><path class="lamp-cover" d="M496.8 108v35"/><path class="lamp-spill" filter="url(#wall-bloom-4)" d="M496.8 108v35"/></g>
   <g transform="translate(258 240) scale(.25)">
     <g class="recess-light" style="--delay:.05s">
       <path d="M239 345L474 169 475 246 456 261 456 346 351 423 335 413 335 345 301 323 259 355 259 358Z" fill="url(#case-wash)"/>
@@ -261,7 +266,8 @@ function prepareFog(entry){
   loop.muted=true;
   loop.playsInline=true;
   loop.loop=true;
-  loop.preload='auto';
+  loop.preload='none';
+  entry.addEventListener('playing',()=>{if(fog===loop) loop.preload='auto'},{once:true});
   loop.setAttribute('aria-label','Object room fog');
   loop.src='object-room-fog.mp4';
   nav.before(loop);

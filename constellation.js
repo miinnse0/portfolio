@@ -19,8 +19,9 @@
   "Heliot Emil \u2014 footwear display in the illuminated wall"
  ],
  "4": [
-  "komune-1",
-  "Jiyong Kim at Komune \u2014 garments suspended around the column"
+  "ferrari-sartianos",
+  "Ferrari SS27 — red-lit exterior of Sartiano’s",
+  "assets/ferrari/6.jpeg"
  ],
  "11": [
   "heliot-interior-column",
@@ -94,8 +95,8 @@
   mobileLayout=mobileMedia.matches;worldWidth=mobileLayout?1000:1536;worldHeight=mobileLayout?1500:1024;
   const mobileOccupied=mobileNodePositions.map(([x,y])=>({x,y,halfWidth:120,halfHeight:90}));
   const cards=positions.map(([x,y,w,h,cat,n,blur,rotation],i)=>{
-   const [assetKey,title]=galleryCuts[i]||[`${cat}-${n}`,cat==='spatial'?projects[n-1][0]:`${pageNames[cat]} — ${String(n).padStart(2,'0')}`];
-   const imageSrc=cat==='spatial'&&n===6?'assets/burberry/3.jpg':`assets/home-previews/${assetKey}.webp`;
+   const [assetKey,title,source]=galleryCuts[i]||[`${cat}-${n}`,cat==='spatial'?projects[n-1][0]:`${pageNames[cat]} — ${String(n).padStart(2,'0')}`];
+   const imageSrc=source||(cat==='spatial'&&n===6?'assets/burberry/3.jpg':`assets/home-previews/${assetKey}.webp`);
    let surface='';
    if(spherePreview){
     const u=(x+w/2-768)/768,v=(y+h/2-512)/512;

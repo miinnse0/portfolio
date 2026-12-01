@@ -23,6 +23,11 @@
 #minseo-plan .home-preview-grid img{display:block;width:100%;height:clamp(100px,20vh,240px);object-fit:cover}
 #minseo-plan .home-about-card{padding:14px!important;background:#f6f6f4;min-height:20vh;font:14px/1.6 'IBM Plex Mono',monospace}
 @media(max-width:650px){#minseo-plan .home-preview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#minseo-plan .home-preview-grid img{height:16vh}#minseo-plan .home-preview{height:calc(32vh + 58px)}}
+#minseo-plan .ferrari-pair{display:flex;align-items:flex-start;gap:var(--photo-gap)}
+#minseo-plan .ferrari-pair img{flex-basis:0;width:0;min-width:0;height:auto}
+#minseo-plan .ferrari-runway-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--photo-gap)}
+#minseo-plan .ferrari-runway-pair .banner-crop{position:relative;aspect-ratio:4/5;overflow:hidden}
+#minseo-plan .ferrari-runway-pair .banner-crop > img{position:absolute;display:block;width:110%;max-width:none;height:auto;left:-5%;top:-9%}
 #minseo-plan .ferrari-media iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#111}
 #minseo-plan .ferrari-media video{display:block;width:100%;height:auto;max-height:90vh;background:#111}
 #minseo-plan .ferrari-media>a{display:block;width:fit-content;margin:6px 0 14px;color:inherit;font-size:12px}
@@ -95,11 +100,12 @@
 /* Center spatial project photos with generous side margins. */
 #minseo-plan .project-intro + .media-flow{width:calc(100% - 400px + 2 * var(--gutter));margin-left:auto;margin-right:auto}
 @media(max-width:650px){#minseo-plan .project-intro + .media-flow{width:100%}}
+#minseo-plan .ferrari-title{text-transform:none}
 </style>
 <header class="portfolio-header"><button class="name" data-page="Home">Minseo Kim</button><nav aria-label="Portfolio navigation"><button data-page="Spatial Design">Spatial</button><span aria-hidden="true">, </span><button data-page="Photography">Photography</button><span aria-hidden="true">, </span><button data-page="Research">Research</button></nav><button class="about-link" data-page="About">About</button></header>
 <main aria-live="polite"></main>
 <link rel="stylesheet" href="constellation.css?v=883ac4d8cf">
-<script src="constellation.js?v=27d8f096bc"></script>
+<script src="constellation.js?v=ferrari-exterior"></script>
 <script>
 (()=>{
 const root=document.getElementById('minseo-plan'),main=root.querySelector('main');
@@ -197,23 +203,23 @@ html=`<section class="project-intro"><h1>${noun} title 0${item}</h1><div class="
 }
 main.innerHTML=html;
 window.initConstellation();
-if(page==='project'&&item===2){
+if(page==='project'&&item===3){
 const photo=(i)=>`<img src="${komuneAssets[i].src}" alt="${komuneAssets[i].alt}" width="${komuneAssets[i].width}" height="${komuneAssets[i].height}" style="flex-grow:${komuneAssets[i].width/komuneAssets[i].height}" decoding="async" loading="${i===3?'eager':'lazy'}" fetchpriority="${i===3?'high':'auto'}">`;
 main.innerHTML=`<section class="project-intro"><h1>Jiyong Kim Pop-Up @Komune</h1><div class="project-facts"><div><p><span class="fact-label">Type</span><br>Experiential</p><p><span class="fact-label">Location/Year</span><br>New York, 2026</p></div><div><p><span class="fact-label">Client</span><br>Jiyong Kim</p><p><span class="fact-label">Team</span><br>Komune Space</p></div><div class="description"><p>Led the visual direction, event design and production for the first North American pop-up of Seoul-based label JiyongKim. The challenge was to translate the brand’s signature sun-bleaching process—a method centered on time, nature, and organic evolution into a tangible retail environment within the Komune space.</p></div></div></section><div class="media-flow komune-media">${photo(3)}<div class="portrait-final">${photo(7)}</div>${photo(1)}<div class="split">${photo(2)}${photo(0)}</div><div class="split">${photo(4)}${photo(5)}</div></div><div class="end-nav"><button data-page="Spatial Design">Back to index</button><button data-next="project">Next project →</button></div>`;
 }
-if(page==='project'&&item===3){
+if(page==='project'&&item===4){
 const photo=(i)=>`<img src="${matsuyamaAssets[i].src}" alt="${matsuyamaAssets[i].alt}" width="${matsuyamaAssets[i].width}" height="${matsuyamaAssets[i].height}" style="flex-grow:${matsuyamaAssets[i].width/matsuyamaAssets[i].height}" decoding="async" loading="${i===1?'eager':'lazy'}" fetchpriority="${i===1?'high':'auto'}">`;
 main.innerHTML=`<section class="project-intro"><h1>A-POC ABLE Matsuyama Project</h1><div class="project-facts"><div><p><span class="fact-label">Type</span><br>Exhibition</p><p><span class="fact-label">Location/Year</span><br>New York, 2026</p></div><div><p><span class="fact-label">Client</span><br>Tomokazu Matsuyama<br>A-POC ABLE Issey Miyake</p><p><span class="fact-label">Team</span><br>Issey Miyake</p></div><div class="description"><p>Exhibition design and production for the launch of A-POC ABLE ISSEY MIYAKE's TYPE-XII Tomokazu Matsuyama project at MADO, the brand's first gallery space outside Japan. Designed the two-room sequence from Matsuyama's original paintings to the suspended A-POC ABLE textiles, and directed fabrication through install.</p></div></div></section><div class="media-flow komune-media">${photo(1)}<div class="split">${photo(0)}${photo(2)}</div>${photo(3)}${photo(4)}${photo(5)}<div class="split">${photo(6)}${photo(7)}</div></div><div class="end-nav"><button data-page="Spatial Design">Back to index</button><button data-next="project">Next project →</button></div>`;
 }
-if(page==='project'&&item===4){
+if(page==='project'&&item===5){
 const photo=(i)=>`<img src="${openingAssets[i].src}" alt="${openingAssets[i].alt}" width="${openingAssets[i].width}" height="${openingAssets[i].height}" style="flex-grow:${openingAssets[i].width/openingAssets[i].height}" decoding="async" loading="${i===0?'eager':'lazy'}" fetchpriority="${i===0?'high':'auto'}">`;
 main.innerHTML=`<section class="project-intro"><h1>Issey Miyake Flagship Opening Promotion</h1><div class="project-facts"><div><p><span class="fact-label">Type</span><br>Retail</p><p><span class="fact-label">Location/Year</span><br>New York, 2026</p></div><div><p><span class="fact-label">Client</span><br>Issey Miyake</p><p><span class="fact-label">Team</span><br>Issey Miyake</p></div><div class="description"><p>Contributed to the opening of Issey Miyake's new New York flagship at 45 Madison Avenue — the brand's largest store worldwide. Responsibilities spanned end-to-end retail project management, merchandising planning across collections, and installation coordination for MADO, the brand's first dedicated gallery space outside Japan</p></div></div></section><div class="media-flow komune-media">${photo(0)}${photo(1)}${photo(2)}<div class="split">${photo(3)}${photo(4)}</div>${photo(5)}</div><div class="end-nav"><button data-page="Spatial Design">Back to index</button><button data-next="project">Next project →</button></div>`;
 }
-if(page==='project'&&item===5){
+if(page==='project'&&item===6){
 const photos=[...willyAssets.slice(0,5),willyAssets[6],willyAssets[5]].map((image,i)=>`<img src="${image.src}" alt="${image.alt}" width="${image.width}" height="${image.height}" decoding="async" loading="${i===0?'eager':'lazy'}" fetchpriority="${i===0?'high':'auto'}">`).join('');
 main.innerHTML=`<section class="project-intro"><h1>Willy the Feast</h1><div class="project-facts"><div><p><span class="fact-label">Type</span><br>Dinner</p><p><span class="fact-label">Location/Year</span><br>New York, 2025</p></div><div><p><span class="fact-label">Client</span><br>Willy Chavarria</p><p><span class="fact-label">Team</span><br>Myself</p></div><div class="description"><p>This dinner show reinterprets Adam Smith’s “Invisible Hand,” revealing that the true unseen forces in our lives are immigrant laborers whose dignity has long been overlooked. Through the chef’s performance and models serving the meal, dining becomes a ritual of honor. From the hardship of crossing a symbolic fence to the burst of the piñata, the evening moves from solemn reflection to vibrant celebration a tribute to the invisible hands that built our world.</p></div></div></section><div class="media-flow komune-media">${photos}</div><div class="end-nav"><button data-page="Spatial Design">Back to index</button><button data-next="project">Next project →</button></div>`;
 }
-if(page==='project'&&item===1){
+if(page==='project'&&item===2){
 const captions=["The Mark entrance with a red check bow across the canopy", "Garland and warm lights framing the entrance beneath the check bow", "The illuminated canopy and red flag at night", "Christmas tree hung with red ribbons beside the staircase", "Two dogs on the red Mark monogram carpet", "Sidewalk cart displaying postcards beneath a red awning", "Burberry and The Mark stationery beside a place setting", "Portrait of a staff member wearing a red check scarf", "Red Burberry and The Mark pieces on a silver tray"];
 const photo=n=>{
  const width=n===9?2200:n===7?1760:1759;
@@ -228,60 +234,65 @@ main.innerHTML=`<section class="project-intro"><h1>Burberry The Mark Hotel Takeo
 <div class="media-flow komune-media">${photo(1)}${pair(2)}${pair(4)}${pair(6)}${photo(8)}${photo(9)}</div>
 <div class="end-nav"><button data-page="Spatial Design">Back to index</button><button data-next="project">Next project →</button></div>`;
 }
-if(page==='project'&&item===6){
+if(page==='project'&&item===7){
 const photos=heliotAssets.map((image,i)=>`<img src="${image.src}" alt="${image.alt}" width="${image.width}" height="${image.height}" decoding="async" loading="${i===0?'eager':'lazy'}" fetchpriority="${i===0?'high':'auto'}">`).join('');
 main.innerHTML=`<section class="project-intro"><h1>Heliot Emil New York Flagship</h1><div class="project-facts"><div><p><span class="fact-label">Type</span><br>Retail</p><p><span class="fact-label">Location/Year</span><br>New York, 2025</p></div><div><p><span class="fact-label">Client</span><br>Heliot Emil</p><p><span class="fact-label">Team</span><br>Myself</p></div></div></section><div class="media-flow komune-media">${photos}</div><div class="end-nav"><button data-page="Spatial Design">Back to index</button><button data-next="project">Next project →</button></div>`;
 }
-if(page==='project'&&item===7){
+if(page==='project'&&item===1){
 const mediaFiles=[
- ['1.jpg',2662,1776], ['2.webp',1184,1776], ['3.webp',3000,3750], ['4.webp',1184,1776],
+ ['1.jpg',2662,1776], ['2.webp',1184,1776], ['3.webp',3000,3750],
  ['5.mp4'], ['6.jpeg',3840,2160], ['7.png',1976,1112], ['8.jpg',1638,2047], ['9.jpg',1638,2047]
 ];
-const gallery=mediaFiles.map(([file,width,height],i)=>{
+const media=mediaFiles.map(([file,width,height],i)=>{
  const src=`assets/ferrari/${file}`;
- if(file.endsWith('.mp4'))return `<video controls playsinline preload="metadata" aria-label="Ferrari SS27 project film" src="${src}"></video>`;
- return `<img src="${src}" width="${width}" height="${height}" alt="Ferrari SS27, Crafting Identities — project image ${i+1}" loading="lazy" decoding="async">`;
-}).join('');
-main.innerHTML=`<section class="project-intro"><h1>FERRARI SS27, CRAFTING IDENTITIES</h1>
+ if(file.endsWith('.mp4'))return `<video autoplay muted loop playsinline preload="metadata" aria-label="Ferrari SS27 project film" src="${src}"></video>`;
+ return `<img src="${src}" style="flex-grow:${width/height}" width="${width}" height="${height}" alt="Ferrari SS27, Crafting Identities — project image ${i+1}" loading="lazy" decoding="async">`;
+});
+const pair=(left,right)=>`<div class="ferrari-pair">${left}${right}</div>`;
+const runwayPair=`<div class="ferrari-runway-pair"><div class="banner-crop">${media[1]}</div>${media[2]}</div>`;
+const gallery=[media[0],runwayPair,...media.slice(3,6),pair(media[6],media[7])].join('');
+main.innerHTML=`<section class="project-intro"><h1 class="ferrari-title">Ferrari SS27, Crafting Identities</h1>
 <div class="project-facts"><div><p><span class="fact-label">Field</span><br>Runway / After Party</p><p><span class="fact-label">Location/Year</span><br>New York, 2026</p></div>
-<div><p><span class="fact-label">Client</span><br>Ferrari</p><p><span class="fact-label">Team</span><br>Bureau Betak</p></div></div></section>
+<div><p><span class="fact-label">Client</span><br>Ferrari</p><p><span class="fact-label">Team</span><br>Bureau Betak</p></div>
+<div class="description"><p>Red graphic banners hung between marble columns for Ferrari’s Spring/Summer 2027 runway show in New York. The evening continued at Sartiano’s, where red menus and custom coasters carried the color through to the after-party.</p></div></div></section>
 <div class="media-flow komune-media ferrari-media">
 <iframe title="Ferrari SS27, Crafting Identities — full runway show" src="https://www.youtube.com/embed/ih_BoZPAWJ0" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<a href="https://www.youtube.com/watch?v=ih_BoZPAWJ0" target="_blank" rel="noopener">Watch on YouTube ↗</a>${gallery}</div>
+<a href="https://www.youtube.com/watch?v=ih_BoZPAWJ0" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+<img src="assets/ferrari/runway-red.png" width="1935" height="1161" alt="Ferrari runway under red lights with guests seated on both sides" decoding="async">${gallery}</div>
 <div class="end-nav"><button data-page="Spatial Design">Back to index</button><button data-next="project">Next project →</button></div>`;
 }
 if(page==='Spatial Design'){
-const ferrari=main.querySelector('[data-detail="7"]');
+const ferrari=main.querySelector('[data-detail="1"]');
 ferrari.innerHTML=ferrari.classList.contains('row')
- ? '<span class="thumb">07</span><span>FERRARI SS27, CRAFTING IDENTITIES</span><span class="type">Runway / After Party</span><span>2026</span>'
- : '<img src="assets/ferrari/cover.jpg" alt="Ferrari SS27, Crafting Identities" loading="lazy" style="width:100%;height:auto;display:block"><span class="caption"><span>FERRARI SS27, CRAFTING IDENTITIES</span><span>2026</span></span>';
-const first=main.querySelector('[data-detail="1"]');
+ ? '<span class="thumb">01</span><span class="ferrari-title">Ferrari SS27, Crafting Identities</span><span class="type">Runway / After Party</span><span>2026</span>'
+ : '<img src="assets/ferrari/cover.jpg" alt="Ferrari SS27, Crafting Identities" loading="lazy" style="width:100%;height:auto;display:block"><span class="caption"><span class="ferrari-title">Ferrari SS27, Crafting Identities</span><span>2026</span></span>';
+const first=main.querySelector('[data-detail="2"]');
 first.innerHTML=first.classList.contains('row')
- ? '<span class="thumb">01</span><span>Burberry The Mark Hotel Takeover</span><span class="type">Experiential</span><span>2026</span>'
+ ? '<span class="thumb">02</span><span>Burberry The Mark Hotel Takeover</span><span class="type">Experiential</span><span>2026</span>'
  : '<img src="assets/burberry/1.jpg" alt="The Mark entrance with a red check bow" loading="lazy" style="width:100%;height:auto;display:block"><span class="caption"><span>Burberry The Mark Hotel Takeover</span><span>2026</span></span>';
-const sixth=main.querySelector('[data-detail="6"]');
+const sixth=main.querySelector('[data-detail="7"]');
 if(sixth){
-if(sixth.classList.contains('row'))sixth.innerHTML='<span class="thumb">06</span><span>Heliot Emil New York Flagship</span><span class="type">Retail</span><span>2025</span>';
+if(sixth.classList.contains('row'))sixth.innerHTML='<span class="thumb">07</span><span>Heliot Emil New York Flagship</span><span class="type">Retail</span><span>2025</span>';
 else sixth.innerHTML=`<img src="${heliotAssets[0].src}" alt="Heliot Emil New York Flagship retail interior" loading="lazy" style="width:100%;height:auto;display:block"><span class="caption"><span>Heliot Emil New York Flagship</span><span>2025</span></span>`;
 }
-const fifth=main.querySelector('[data-detail="5"]');
+const fifth=main.querySelector('[data-detail="6"]');
 if(fifth){
-if(fifth.classList.contains('row'))fifth.innerHTML='<span class="thumb">05</span><span>Willy the Feast</span><span class="type">Dinner</span><span>2025</span>';
+if(fifth.classList.contains('row'))fifth.innerHTML='<span class="thumb">06</span><span>Willy the Feast</span><span class="type">Dinner</span><span>2025</span>';
 else fifth.innerHTML=`<img src="${willyAssets[0].src}" alt="Willy the Feast dinner design" loading="lazy" style="width:100%;height:auto;display:block"><span class="caption"><span>Willy the Feast</span><span>2025</span></span>`;
 }
-const fourth=main.querySelector('[data-detail="4"]');
+const fourth=main.querySelector('[data-detail="5"]');
 if(fourth){
-if(fourth.classList.contains('row'))fourth.innerHTML='<span class="thumb">04</span><span>Issey Miyake Flagship Opening Promotion</span><span class="type">Retail</span><span>2026</span>';
+if(fourth.classList.contains('row'))fourth.innerHTML='<span class="thumb">05</span><span>Issey Miyake Flagship Opening Promotion</span><span class="type">Retail</span><span>2026</span>';
 else fourth.innerHTML=`<img src="${openingAssets[0].src}" alt="Issey Miyake New York flagship facade" loading="lazy" style="width:100%;height:auto;display:block"><span class="caption"><span>Issey Miyake Flagship Opening Promotion</span><span>2026</span></span>`;
 }
-const third=main.querySelector('[data-detail="3"]');
+const third=main.querySelector('[data-detail="4"]');
 if(third){
-if(third.classList.contains('row'))third.innerHTML='<span class="thumb">03</span><span>A-POC ABLE Matsuyama Project</span><span class="type">Exhibition</span><span>2026</span>';
+if(third.classList.contains('row'))third.innerHTML='<span class="thumb">04</span><span>A-POC ABLE Matsuyama Project</span><span class="type">Exhibition</span><span>2026</span>';
 else third.innerHTML=`<img src="${matsuyamaAssets[1].src}" alt="A-POC ABLE Matsuyama exhibition" loading="lazy" style="width:100%;height:auto;display:block"><span class="caption"><span>A-POC ABLE Matsuyama Project</span><span>2026</span></span>`;
 }
-const second=main.querySelector('[data-detail="2"]');
+const second=main.querySelector('[data-detail="3"]');
 if(second){
-if(second.classList.contains('row'))second.innerHTML='<span class="thumb">02</span><span>Jiyong Kim Pop-Up @Komune</span><span class="type">Experiential</span><span>2026</span>';
+if(second.classList.contains('row'))second.innerHTML='<span class="thumb">03</span><span>Jiyong Kim Pop-Up @Komune</span><span class="type">Experiential</span><span>2026</span>';
 else second.innerHTML=`<img src="${komuneAssets[3].src}" alt="Jiyong Kim installation at Komune" style="width:100%;height:auto;display:block"><span class="caption"><span>Jiyong Kim Pop-Up @Komune</span><span>2026</span></span>`;
 }
 }
@@ -290,8 +301,8 @@ main.querySelectorAll('.row[data-detail]').forEach(row=>{
 const title=row.children[1];
 title.classList.add('project-title-preview');
 const image=document.createElement('img');
-image.className='project-hover-image';image.src=row.dataset.detail==='7'?'assets/ferrari/cover.jpg':row.dataset.detail==='1'?'assets/burberry/cover.jpg':`assets/project-cover-${Number(row.dataset.detail)-1}.webp`;
-image.style.setProperty('--preview-ratio',({"2": 1.7699115044247788, "3": 1.497504159733777, "4": 1.7699115044247788, "5": 1.7786561264822134, "6": 1.7769002961500493, "7": 2662/1776, "1": 1759/2200})[row.dataset.detail]);
+image.className='project-hover-image';image.src=row.dataset.detail==='1'?'assets/ferrari/cover.jpg':row.dataset.detail==='2'?'assets/burberry/cover.jpg':`assets/project-cover-${Number(row.dataset.detail)-2}.webp`;
+image.style.setProperty('--preview-ratio',({"3": 1.7699115044247788, "4": 1.497504159733777, "5": 1.7699115044247788, "6": 1.7786561264822134, "7": 1.7769002961500493, "1": 2662/1776, "2": 1759/2200})[row.dataset.detail]);
 image.alt='';image.setAttribute('aria-hidden','true');image.decoding='async';
 title.append(image);
 });

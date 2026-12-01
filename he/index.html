@@ -1,0 +1,407 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HE — Virtual Store</title><style>
+*{box-sizing:border-box}body{margin:0;background:#484744;color:white;font:15px Arial,sans-serif;overflow:hidden}main{position:fixed;inset:0;overflow:hidden}.scene{position:absolute;left:50%;top:50%;width:max(100vw,177.82dvh);aspect-ratio:3718/2091;background:url(plan.png) center/100% 100%;transform:translate(-50%,-50%);transition:transform 1.25s cubic-bezier(.22,.72,.16,1)}main{background:linear-gradient(#393836,#767570 50%,#484744)}header,footer{position:absolute;left:5vw;right:5vw;display:flex;justify-content:space-between;align-items:center;pointer-events:none}header{top:5vh;letter-spacing:.16em;font-size:12px}strong{font:italic 40px Georgia;letter-spacing:-.09em}footer{bottom:5vh;align-items:end;text-shadow:0 2px 16px #222}h1{font:normal clamp(32px,5vw,76px) Georgia;margin:0}p{margin:8px 0 0}button{cursor:pointer;color:white;border:1px solid #ffffff99;background:#252522bd;border-radius:30px;padding:11px 15px;font:inherit}button:hover,button:focus-visible{background:#fff;color:#222}.pin{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-size:13px}.in .pin{visibility:hidden}nav[hidden]{display:none}@media(max-width:600px){footer{align-items:start;flex-direction:column;gap:16px}.pin{padding:9px;font-size:12px}}@media(prefers-reduced-motion:reduce){.scene{transition:none}}
+button{border-radius:0;background:#191918df;font:500 11px "Helvetica Neue",Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em}@media(max-aspect-ratio:3/4){.pin:last-child{transform:translate(-100%,-50%)}} svg{width:100%;height:100%;display:block}polygon{cursor:pointer;fill:transparent;stroke:none;outline:none}
+.scene-lighting,.surface-light,.object-haze{pointer-events:none}
+.scene-shade{fill:#141619;animation:open-scene 1.55s ease-out both}
+.lamp-cover{stroke:#55534f;stroke-width:2.2;animation:light-on 3s ease-in-out var(--delay) infinite both}
+.lamp-spill{stroke:#fff2dc;stroke-width:5;filter:url(#wall-bloom);animation:wall-spill 3s ease-in-out calc(var(--delay) + .09s) infinite both}
+.surface-light{fill:url(#reflected-light);opacity:0;transition:opacity .32s ease-out}
+[data-room]:is(:hover,:focus-visible)+.surface-light{opacity:1}
+@keyframes open-scene{from{opacity:.33}to{opacity:0}}
+@keyframes light-on{0%,100%{opacity:.8}8%,77%{opacity:0}94%{opacity:.8}}
+@keyframes wall-spill{0%,100%{opacity:.04}14%{opacity:.48}40%,78%{opacity:.21}}
+@media(prefers-reduced-motion:reduce){
+  .scene-shade,.lamp-cover,.lamp-spill{animation:none;opacity:0}
+  .surface-light{transition:none}
+}
+.in svg{visibility:hidden}video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}video[hidden]{display:none}video{opacity:0}video.visible{opacity:1}
+nav{
+  position:absolute;inset:0 0 auto;z-index:2;
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));
+  background:transparent;color:#f4f4f2;
+  text-shadow:0 1px 2px #000d,0 0 4px #0009;
+  pointer-events:none;
+  font:400 12px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;
+  letter-spacing:.025em;text-transform:uppercase;
+}
+nav button,nav button:hover,nav button:focus-visible{
+  appearance:none;border:0;border-radius:0;background:transparent;color:inherit;
+  min-height:44px;padding:0;pointer-events:auto;text-shadow:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;
+}
+nav button:hover,nav button:focus-visible{text-decoration:underline;text-underline-offset:4px}
+nav button:focus-visible{outline:1px solid currentColor;outline-offset:-2px}
+#back{justify-self:start}
+#next{justify-self:end}
+#room-name{text-align:center;grid-column:2}
+nav.passage #back,nav.passage #next{display:none}
+
+
+.gallery-target{position:absolute;inset:0;z-index:1;pointer-events:none}
+.gallery-target[hidden]{display:none}
+.gallery-target button{position:absolute;padding:0;border:0;background:transparent;pointer-events:auto}
+.gallery-target button:focus-visible{outline:2px solid white;outline-offset:-2px}
+
+.gallery-target .floor-arrow{
+  --heading:-25deg;
+  width:112px;height:96px;display:grid;place-items:center;
+  transform:translate(-50%,-50%);color:#666866;opacity:.5;
+  transition:color .18s ease,opacity .18s ease;
+}
+.gallery-target.return .floor-arrow{--heading:180deg}
+.gallery-target .floor-arrow:is(:hover,:focus-visible,:active){color:#f4f4f2;opacity:1}
+.floor-arrow .arrow-mark{
+  display:block;visibility:visible;width:72px;height:72px;pointer-events:none;
+  transform:perspective(160px) rotateX(48deg) rotateZ(var(--heading));
+}
+@media(prefers-reduced-motion:reduce){.gallery-target .floor-arrow{transition:none}}
+.gallery-target.return .column-hit{display:none}
+.gallery-target .lounge-arrow{display:none}
+.gallery-target.return .lounge-arrow{display:grid;--heading:-30deg}
+.gallery-target.lounge .column-hit,.gallery-target.lounge .lounge-arrow{display:none}
+.gallery-target.lounge .floor-arrow{--heading:180deg}
+
+.haze-volume{animation:haze-rise 3.8s ease-out both}
+.haze-wisp{animation:haze-drift 6s ease-in-out infinite alternate}
+.haze-wisp.far{animation-duration:8.5s;animation-direction:alternate-reverse}
+@keyframes haze-rise{from{opacity:0;transform:translateY(6px)}to{opacity:.79;transform:translateY(0)}}
+@keyframes haze-drift{from{transform:translate(-9px,5px)}to{transform:translate(9px,-5px)}}
+.in .scene-lighting *,.in .object-haze *{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){
+  .haze-volume{animation:none;opacity:.65}
+  .haze-wisp{animation:none}
+}
+.recess-light{animation:recess-pulse 3s ease-in-out var(--delay) infinite both}
+@keyframes recess-pulse{0%,76%,100%{opacity:.09}14%,32%{opacity:.76}53%{opacity:.36}}
+@media(prefers-reduced-motion:reduce){.recess-light{animation:none;opacity:.26}}
+
+.room-marker{pointer-events:none;animation:marker-arrive .55s ease-out 1.6s both}
+.marker-ink{transform:scale(var(--marker-scale,2));opacity:.8;transition:opacity .22s ease-out}
+.marker-core{fill:#ededeb}
+[data-room]:is(:hover,:focus-visible)+.surface-light+.room-marker .marker-ink{opacity:1}
+[data-room]:is(:hover,:focus-visible)+.surface-light+.room-marker .marker-core{fill:white}
+@keyframes marker-arrive{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.room-marker{animation:none}.marker-ink{transition:none}}
+</style><main><div class="scene"><svg viewBox="0 0 3718 2091" aria-label="Store spaces"><defs>
+  <radialGradient id="marker-halo"><stop stop-color="#fff" stop-opacity=".55"/><stop offset=".42" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="reflected-light" x2=".75" y2="1"><stop stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#f4f1e6" stop-opacity=".16"/></linearGradient>
+  <filter id="wall-bloom" x="327" y="96" width="183" height="140" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="3"/></filter>
+  <radialGradient id="mist-density"><stop stop-color="#e6e6df" stop-opacity=".68"/><stop offset=".48" stop-color="#deded7" stop-opacity=".39"/><stop offset="1" stop-color="#e6e6df" stop-opacity="0"/></radialGradient>
+  <!-- Local coordinates follow the floor/wall junction and the near parapet. -->
+  <clipPath id="object-room-interior"><path d="M48 384L425 138 667 278 209 597 Q138 556 94 498L48 463Z"/></clipPath>
+  <filter id="mist-soft-edge" x="-25%" y="-45%" width="150%" height="190%"><feGaussianBlur stdDeviation="12"/></filter>
+  <mask id="floor-mist-depth" maskUnits="userSpaceOnUse" x="40" y="285" width="560" height="365">
+    <path d="M63 588L420 353Q429 348 442 355L564 429 216 664Z" fill="white" filter="url(#mist-soft-edge)"/>
+  </mask>
+  <linearGradient id="case-wash" gradientUnits="userSpaceOnUse"
+    gradientTransform="matrix(1 -.75 0 1 239 346)" x1="0" y1="0" x2="0" y2="177">
+    <stop stop-color="#e8dbc1" stop-opacity=".59"/>
+    <stop offset=".55" stop-color="#dfd3b9" stop-opacity=".54"/>
+    <stop offset="1" stop-color="#d6cbb3" stop-opacity=".50"/>
+  </linearGradient>
+  <clipPath id="door-opening"><path d="M137 97L181 124 181 220 139 244Z"/></clipPath>
+  <radialGradient id="door-wash" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1"
+    gradientTransform="matrix(33 20.25 0 112 159 111)">
+    <stop stop-color="#fff3dc" stop-opacity=".88"/>
+    <stop offset=".48" stop-color="#f8ecdb" stop-opacity=".45"/>
+    <stop offset="1" stop-color="#f0e6d8" stop-opacity="0"/>
+  </radialGradient>
+</defs><g class="scene-lighting" aria-hidden="true"><rect class="scene-shade" width="3718" height="2091"/><g transform="scale(3.95532 3.96023)"><g style="--delay:0.1s"><path class="lamp-cover" d="M339.4 212v12"/><path class="lamp-spill" d="M339.4 212v12"/></g>
+<g style="--delay:0.31s"><path class="lamp-cover" d="M377.2 186v12"/><path class="lamp-spill" d="M377.2 186v12"/></g>
+<g style="--delay:0.53s"><path class="lamp-cover" d="M416.6 161v33"/><path class="lamp-spill" d="M416.6 161v33"/></g>
+<g style="--delay:0.76s"><path class="lamp-cover" d="M456.7 134v34"/><path class="lamp-spill" d="M456.7 134v34"/></g>
+<g style="--delay:0.99s"><path class="lamp-cover" d="M496.8 108v35"/><path class="lamp-spill" d="M496.8 108v35"/></g>
+  <g transform="translate(258 240) scale(.25)">
+    <g class="recess-light" style="--delay:.05s">
+      <path d="M239 345L474 169 475 246 456 261 456 346 351 423 335 413 335 345 301 323 259 355 259 358Z" fill="url(#case-wash)"/>
+      <path d="M240 345L474 170" stroke="#f6e7c9" opacity=".38" stroke-width="1.2"/>
+    </g>
+  </g>
+  <g transform="translate(550 120) scale(.25)">
+    <g class="recess-light" style="--delay:1.22s">
+      <rect x="136" y="96" width="47" height="150" fill="url(#door-wash)" clip-path="url(#door-opening)"/>
+    </g>
+  </g>
+</g></g><g class="object-haze" aria-hidden="true" transform="scale(3.95532 3.96023)">
+  <g transform="translate(495 150) scale(.25)" clip-path="url(#object-room-interior)">
+    <g mask="url(#floor-mist-depth)">
+      <g class="haze-volume">
+        <rect x="40" y="275" width="570" height="420" fill="#dbdcd7" opacity=".34"/>
+        <g transform="rotate(-34 320 473)" fill="url(#mist-density)">
+          <g class="haze-wisp"><ellipse cx="276" cy="490" rx="185" ry="35"/><ellipse cx="397" cy="473" rx="114" ry="19"/></g>
+          <g class="haze-wisp far"><ellipse cx="359" cy="509" rx="170" ry="27"/><ellipse cx="190" cy="474" rx="98" ry="23"/></g>
+        </g>
+      </g>
+    </g>
+  </g>
+</g><polygon tabindex="0" role="button" aria-label="Enter Front gallery" data-room="0" points="1430,1190 1745,999 1745,1218 2010,1310 1780,1460 1660,1540 1300,1340"/><path class="surface-light" aria-hidden="true" transform="scale(3.95532 3.96023)" d="M410 355l12-8 11 7-10 8z M443 332l7-5 12 9-8 6z"/><g class="room-marker" aria-hidden="true" transform="translate(1620 1325)"><g class="marker-ink"><circle r="18" fill="url(#marker-halo)"/><circle class="marker-core" r="4.8"/></g></g><polygon tabindex="0" role="button" aria-label="Enter Lounge" data-room="1" points="1668,892 1995,678 2190,739 1918,1004 1818,967 1740,1020 1668,982"/><path class="surface-light" aria-hidden="true" transform="scale(3.95532 3.96023)" d="M449.5 232c0-4 5.1-6 10-5.5s10 3 10 7-5.3 6.1-10.5 5.5-9.5-3-9.5-7z"/><g class="room-marker" aria-hidden="true" transform="translate(1870 885)"><g class="marker-ink"><circle r="18" fill="url(#marker-halo)"/><circle class="marker-core" r="4.8"/></g></g><polygon tabindex="0" role="button" aria-label="Enter Object room" data-room="3" points="1927,1004 2376,698 2376,963 2438,1000 2165,1186 2090,1104"/><path class="surface-light" aria-hidden="true" transform="scale(3.95532 3.96023)" d="M555.6 221l12.5 9.4-1.8 56.5-13.8 8.5z"/><g class="room-marker" aria-hidden="true" transform="translate(2310 1010)"><g class="marker-ink"><circle r="18" fill="url(#marker-halo)"/><circle class="marker-core" r="4.8"/></g></g><polygon tabindex="0" role="button" aria-label="Enter Passage" data-room="2" points="1740,1027 1821,970 1923,1008 2110,1110 2168,1155 2168,1193 2044,1280 2045,1223 1955,1128"/><path class="surface-light" aria-hidden="true" transform="scale(3.95532 3.96023)" d="M441 282 Q484 292 508 326 L508 329 Q481 295 441 285Z"/><g class="room-marker" aria-hidden="true" transform="translate(2162 1166)"><g class="marker-ink"><circle r="18" fill="url(#marker-halo)"/><circle class="marker-core" r="4.8"/></g></g></svg></div><div class="gallery-target" hidden><button class="column-hit" tabindex="-1" aria-label="Explore the passage behind the left column"></button><button class="floor-arrow" aria-label="Enter Gallery passage"><svg class="arrow-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20 1 39 19 36.9 21.2 21.6 6.8V39h-3.2V6.8L3.1 21.2 1 19Z" fill="currentColor"/></svg></button></div><nav hidden aria-label="Tour controls"><button id="back">Overview</button><span id="room-name" aria-live="polite"></span><button id="next">Next space</button></nav></main><script>
+const rooms=[["Front gallery","Front gallery",44.6,66],["Lounge","Lounge",48.9,41.5],["Passage","Passage",58.3,55],["Object room","Object room",64.3,45.7]];
+const scene=document.querySelector('.scene'),nav=document.querySelector('nav'),zones=[...scene.querySelectorAll('[data-room]')].sort((a,b)=>Number(a.dataset.room)-Number(b.dataset.room));
+// Keep marker diameters constant as the overview image scales.
+function sizeMarkers(){
+  scene.style.setProperty('--marker-scale',3718/scene.getBoundingClientRect().width);
+}
+sizeMarkers();
+new ResizeObserver(sizeMarkers).observe(scene);
+let active=-1;
+zones.forEach((zone,i)=>{
+  zone.onclick=()=>show(i);
+  zone.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i)}};
+});
+let current=null;
+let incoming=null;
+let rewindFrame=0;
+let fog=null;
+let galleryEntry=null;
+const target=document.querySelector('.gallery-target');
+const passageButton=target.querySelector('.column-hit');
+const floorArrow=target.querySelector('.floor-arrow');
+const loungeArrow=floorArrow.cloneNode(true);
+loungeArrow.classList.add('lounge-arrow');
+loungeArrow.setAttribute('aria-label','Enter Lounge');
+target.append(loungeArrow);
+let passageEntry=null;
+function passageHeader(inside){
+  nav.classList.toggle('passage',inside);
+  back.disabled=next.disabled=inside;
+}
+loungeArrow.onclick=()=>{
+  if(target.hidden || !galleryEntry || !current || active!==0) return;
+  target.hidden=true;
+  passageEntry=current;
+  active=1;
+  passageHeader(false);
+  document.querySelector('#room-name').textContent=rooms[1][0];
+  document.title='Lounge — HELIOT EMIL Concept Store';
+  playTransition(1,'passage-lounge.mp4',2);
+};
+function alignTarget(clip){
+  const width=target.clientWidth, height=target.clientHeight;
+  const scale=Math.max(width/clip.videoWidth,height/clip.videoHeight);
+  const w=clip.videoWidth*scale, h=clip.videoHeight*scale;
+  const inLounge=active===1;
+  target.classList.toggle('lounge',inLounge);
+  const returning=inLounge || Boolean(galleryEntry);
+  target.classList.toggle('return',returning);
+  floorArrow.setAttribute('aria-label',inLounge?'Return to Gallery passage':returning?'Return to Front gallery':'Enter Gallery passage');
+  loungeArrow.style.left=Math.max(56,Math.min(width-56,(width-w)/2+w*.400))+'px';
+  loungeArrow.style.top=Math.max(48,Math.min(height-48,(height-h)/2+h*.788))+'px';
+  const x=(width-w)/2+w*(returning ? .496 : .303);
+  const y=(height-h)/2+h*(returning ? .924 : .892);
+  floorArrow.style.left=Math.max(56,Math.min(width-56,x))+'px';
+  floorArrow.style.top=Math.max(48,Math.min(height-48,y))+'px';
+  // Coordinates in the full video frame, before object-fit: cover crops it.
+  Object.assign(passageButton.style,{
+    left:((width-w)/2+w*.225)+'px',top:((height-h)/2+h*.339)+'px',
+    width:(w*.078)+'px',height:(h*.4)+'px'
+  });
+}
+window.addEventListener('resize',()=>{if(!target.hidden && current) alignTarget(current)});
+floorArrow.onclick=passageButton.onclick=()=>{
+  if(target.hidden || !current) return;
+  target.hidden=true;
+  if(active===1){
+    returnFromLounge();
+    return;
+  }
+  if(galleryEntry){
+    rewindTo(0,true);
+    return;
+  }
+  galleryEntry=current;
+  passageHeader(true);
+  document.querySelector('#room-name').textContent='Gallery passage';
+  playTransition(0,'front-gallery-passage.mp4',2,true);
+};
+// A direct overview-to-lounge visit has no passage frames in its history.
+function loadLastFrame(src){
+  const clip=document.createElement('video');
+  clip.muted=true;
+  clip.playsInline=true;
+  return new Promise((resolve,reject)=>{
+    clip.onerror=()=>reject(new Error(src));
+    clip.onloadedmetadata=()=>{clip.currentTime=clip.duration-0.001};
+    clip.onseeked=()=>{clip.classList.add('visible');resolve(clip)};
+    clip.src=src;
+    clip.preload='auto';
+    clip.load();
+  });
+}
+async function returnFromLounge(){
+  if(!passageEntry){
+    const lounge=current;
+    try{
+      const [front,passage,arrival]=await Promise.all(
+        ['1.mp4','front-gallery-passage.mp4','passage-lounge.mp4'].map(loadLastFrame)
+      );
+      if(current!==lounge || active!==1 || rewindFrame || incoming) return;
+      lounge.before(front,passage,arrival);
+      lounge.remove();
+      galleryEntry=front;
+      passageEntry=passage;
+      current=arrival;
+    }catch{
+      if(current===lounge && active===1 && !rewindFrame) target.hidden=false;
+      return;
+    }
+  }
+  rewindTo(0,false,true);
+}
+function stopFog(){
+  if(!fog) return;
+  fog.pause();
+  fog.removeAttribute('src');
+  fog.load();
+  fog.remove();
+  fog=null;
+}
+function prepareFog(entry){
+  const loop=document.createElement('video');
+  fog=loop;
+  loop.muted=true;
+  loop.playsInline=true;
+  loop.loop=true;
+  loop.preload='auto';
+  loop.setAttribute('aria-label','Object room fog');
+  loop.src='object-room-fog.mp4';
+  nav.before(loop);
+  entry.addEventListener('ended',()=>{
+    if(fog!==loop) return;
+    const reveal=()=>{if(fog===loop) loop.classList.add('visible')};
+    loop.addEventListener('playing',()=>{
+      if(loop.requestVideoFrameCallback) loop.requestVideoFrameCallback(reveal);
+      else requestAnimationFrame(reveal);
+    },{once:true});
+    loop.play().catch(()=>{if(fog===loop) stopFog()});
+  },{once:true});
+}
+function show(i, speed=2){
+  target.hidden=true;
+  passageHeader(false);
+  passageEntry?.remove();
+  passageEntry=null;
+  galleryEntry?.remove();
+  galleryEntry=null;
+  stopFog();
+  cancelAnimationFrame(rewindFrame);
+  rewindFrame=0;
+  const previous=active;
+  active=i;
+  if(incoming){incoming.pause(); incoming.remove(); incoming=null;}
+  const inside=i>=0;
+  document.body.classList.toggle('in',inside);
+  nav.hidden=!inside;
+  document.querySelector('#room-name').textContent=inside?rooms[i][0]:'';
+  document.title=(inside?rooms[i][0]:'Overview')+' — HELIOT EMIL Concept Store';
+  if(!inside){
+    if(current){current.pause();current.remove();current=null;}
+    if(previous>=0) zones[previous].focus();
+    return;
+  }
+  playTransition(i,(i+1)+'.mp4',speed);
+}
+function playTransition(i,src,speed,isPassage=false){
+  const clip=document.createElement('video');
+  incoming=clip;
+  clip.playsInline=true;
+  clip.defaultPlaybackRate=speed;
+  clip.src=src;
+  clip.playbackRate=speed;
+  clip.setAttribute('aria-label',isPassage?'Left column passage':rooms[i][0]+' walkthrough');
+  nav.before(clip);
+  if(i===3) prepareFog(clip);
+  if(i===0 || i===1){
+    clip.addEventListener('ended',()=>{
+      if(current!==clip || rewindFrame || active!==i) return;
+      target.hidden=false;
+      alignTarget(clip);
+    });
+  }
+  function reveal(){
+    if(incoming!==clip) return;
+    current?.pause();
+    clip.classList.add('visible');
+    const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:250;
+    const fade=clip.animate([{opacity:0},{opacity:1}],{duration,easing:'ease-in-out'});
+    fade.onfinish=()=>{
+      if(incoming!==clip) return;
+      if(current!==galleryEntry && current!==passageEntry) current?.remove();
+      current=clip;
+      incoming=null;
+    };
+  }
+  clip.addEventListener('playing',()=>{
+    if(clip.requestVideoFrameCallback) clip.requestVideoFrameCallback(reveal);
+    else requestAnimationFrame(reveal);
+  },{once:true});
+  clip.play().catch(error=>{
+    if(incoming===clip && error.name!=='AbortError'){
+      clip.controls=true;
+      clip.classList.add('visible');
+    }
+  });
+  back.focus();
+}
+function rewindTo(destination,stopInGallery=false,stopInPassage=false){
+  if(rewindFrame || active<0) return;
+  target.hidden=true;
+  stopFog();
+  const clip=incoming?.classList.contains('visible')?incoming:current;
+  function arrive(){
+    if(passageEntry){
+      if(clip!==passageEntry) clip?.remove();
+      incoming=null;
+      current=passageEntry;
+      passageEntry=null;
+      rewindFrame=0;
+      if(stopInPassage){
+        active=0;
+        passageHeader(true);
+        document.querySelector('#room-name').textContent='Gallery passage';
+        document.title='Gallery passage — HELIOT EMIL Concept Store';
+        target.hidden=false;
+        alignTarget(current);
+        floorArrow.focus({preventScroll:true});
+        return;
+      }
+      rewindTo(destination);
+      return;
+    }
+    if(galleryEntry && galleryEntry!==clip){
+      clip?.remove();
+      incoming=null;
+      current=galleryEntry;
+      galleryEntry=null;
+      rewindFrame=0;
+      if(stopInGallery){
+        passageHeader(false);
+        document.querySelector('#room-name').textContent=rooms[0][0];
+        target.hidden=false;
+        alignTarget(current);
+        floorArrow.focus({preventScroll:true});
+        return;
+      }
+      rewindTo(destination);
+      return;
+    }
+    show(-1);
+    if(destination>=0) show(destination,3);
+  }
+  if(!clip || !clip.currentTime){arrive();return;}
+  if(incoming && incoming!==clip){incoming.pause();incoming.remove();}
+  if(current && current!==clip && current!==galleryEntry && current!==passageEntry){current.pause();current.remove();}
+  incoming=null;
+  current=clip;
+  clip.pause();
+  const position=clip.currentTime;
+  const start=performance.now();
+  function rewind(now){
+    const target=position-(now-start)*0.003;
+    if(target<=0){arrive();return;}
+    if(!clip.seeking) clip.currentTime=target;
+    rewindFrame=requestAnimationFrame(rewind);
+  }
+  rewindFrame=requestAnimationFrame(rewind);
+}
+back.onclick=()=>rewindTo(-1);next.onclick=()=>rewindTo((active+1)%rooms.length);onkeydown=e=>{if(e.key==='Escape' && !back.disabled)show(-1)};
+</script></html>

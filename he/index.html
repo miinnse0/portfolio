@@ -18,7 +18,7 @@ button{border-radius:0;background:#191918df;font:500 11px "Helvetica Neue",Helve
 .in svg{visibility:hidden}video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}video[hidden]{display:none}video{opacity:0}video.visible{opacity:1}
 nav{
   position:absolute;inset:0 0 auto;z-index:2;
-  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:minmax(44px,auto);align-items:center;
   padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));
   background:transparent;color:#f4f4f2;
   text-shadow:0 1px 2px #000d,0 0 4px #0009;
@@ -35,7 +35,7 @@ nav button:focus-visible{outline:1px solid currentColor;outline-offset:-2px}
 #back{justify-self:start}
 #next{justify-self:end}
 #room-name{text-align:center;grid-column:2}
-nav.passage #back,nav.passage #next{display:none}
+nav.passage #back:disabled,nav.passage #next{display:none}
 
 
 .gallery-target{position:absolute;inset:0;z-index:1;pointer-events:none}
@@ -46,13 +46,13 @@ nav.passage #back,nav.passage #next{display:none}
 .gallery-target .floor-arrow{
   --heading:-25deg;
   width:112px;height:96px;display:grid;place-items:center;
-  transform:translate(-50%,-50%);color:#666866;opacity:.5;
+  transform:translate(-50%,-50%);color:#494a47;opacity:.9;
   transition:color .18s ease,opacity .18s ease;
 }
 .gallery-target.return .floor-arrow{--heading:180deg}
 .gallery-target .floor-arrow:is(:hover,:focus-visible,:active){color:#f4f4f2;opacity:1}
 .floor-arrow .arrow-mark{
-  display:block;visibility:visible;width:72px;height:72px;pointer-events:none;
+  display:block;visibility:visible;width:54px;height:54px;pointer-events:none;
   transform:perspective(160px) rotateX(48deg) rotateZ(var(--heading));
 }
 @media(prefers-reduced-motion:reduce){.gallery-target .floor-arrow{transition:none}}
@@ -81,10 +81,15 @@ nav.passage #back,nav.passage #next{display:none}
 .gallery-target{z-index:2}
 nav{z-index:3}
 .gallery-target .right-route[hidden],.gallery-target .route-back[hidden]{display:none}
-.gallery-target .right-route{--heading:90deg}
+.gallery-target .right-route{--heading:25deg}
 .gallery-target[data-shoe-step] .column-hit,.gallery-target[data-shoe-step] .floor-arrow:not(.right-route):not(.route-back){display:none}
 .gallery-target[data-shoe-step] .right-route{--heading:0deg;left:49%;top:76%}
 .gallery-target .route-back{--heading:180deg;left:50%;top:92%}
+.gallery-target:is([data-shoe-step="2"],[data-shoe-step="3"]) .arrow-mark{transform:rotate(var(--heading))}
+.gallery-target[data-shoe-step="2"]{--side-inset:max(17%,56px)}
+.gallery-target[data-shoe-step="2"] .right-route{--heading:-90deg;left:var(--side-inset);top:min(91%,calc(100% - 48px))}
+.gallery-target[data-shoe-step="2"] .route-back{--heading:90deg;left:calc(100% - var(--side-inset));top:min(91%,calc(100% - 48px))}
+.gallery-target[data-shoe-step="3"] .route-back{--heading:-90deg;left:max(18.5%,56px);top:min(93%,calc(100% - 48px))}
 .front-panorama{display:none;position:absolute;inset:0;width:100%;height:100%;opacity:0;touch-action:none;cursor:grab;pointer-events:auto}.gallery-target.front-look:not([data-shoe-step]) .front-panorama{display:block}.front-panorama.looking{opacity:1}.front-panorama:active{cursor:grabbing}</style><main><div class="scene"><svg viewBox="0 0 3718 2091" aria-label="Store spaces"><defs>
   <linearGradient id="reflected-light" x2=".75" y2="1"><stop stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#f4f1e6" stop-opacity=".16"/></linearGradient>
   <filter id="wall-bloom-0" x="327.4" y="200" width="24" height="36" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="3"/></filter>
@@ -140,13 +145,15 @@ nav{z-index:3}
       </g>
     </g>
   </g>
-</g><polygon tabindex="0" role="button" aria-label="Enter Front gallery" data-room="0" points="1430,1190 1745,999 1745,1218 2010,1310 1780,1460 1660,1540 1300,1340"/><path class="surface-light" aria-hidden="true" transform="scale(3.95532 3.96023)" d="M410 355l12-8 11 7-10 8z M443 332l7-5 12 9-8 6z"/><polygon tabindex="0" role="button" aria-label="Enter Lounge" data-room="1" points="1668,892 1995,678 2190,739 1918,1004 1818,967 1740,1020 1668,982"/><path class="surface-light" aria-hidden="true" transform="scale(3.95532 3.96023)" d="M449.5 232c0-4 5.1-6 10-5.5s10 3 10 7-5.3 6.1-10.5 5.5-9.5-3-9.5-7z"/><polygon tabindex="0" role="button" aria-label="Enter Object room" data-room="3" points="1927,1004 2376,698 2376,963 2438,1000 2165,1186 2090,1104"/><polygon tabindex="0" role="button" aria-label="Enter Passage" data-room="2" points="1740,1027 1821,970 1923,1008 2110,1110 2168,1155 2168,1193 2044,1280 2045,1223 1955,1128"/><path class="surface-light" aria-hidden="true" transform="scale(3.95532 3.96023)" d="M441 282 Q484 292 508 326 L508 329 Q481 295 441 285Z"/></svg></div><div class="gallery-target" hidden><button class="column-hit" tabindex="-1" aria-label="Explore the passage behind the left column"></button><button class="floor-arrow" aria-label="Enter Gallery passage"><svg class="arrow-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20 1 39 19 36.9 21.2 21.6 6.8V39h-3.2V6.8L3.1 21.2 1 19Z" fill="currentColor"/></svg></button></div><nav hidden aria-label="Tour controls"><button id="back">Overview</button><span id="room-name" aria-live="polite"></span><button id="next">Next space</button></nav></main><script>
+</g><polygon tabindex="0" role="button" aria-label="Enter Front gallery" data-room="0" points="1430,1190 1745,999 1745,1218 2010,1310 1780,1460 1660,1540 1300,1340"/><path class="surface-light" aria-hidden="true" transform="scale(3.95532 3.96023)" d="M410 355l12-8 11 7-10 8z M443 332l7-5 12 9-8 6z"/><polygon tabindex="0" role="button" aria-label="Enter Lounge" data-room="1" points="1668,892 1995,678 2190,739 1918,1004 1818,967 1740,1020 1668,982"/><path class="surface-light" aria-hidden="true" transform="scale(3.95532 3.96023)" d="M449.5 232c0-4 5.1-6 10-5.5s10 3 10 7-5.3 6.1-10.5 5.5-9.5-3-9.5-7z"/><polygon tabindex="0" role="button" aria-label="Enter Object room" data-room="3" points="1927,1004 2376,698 2376,963 2438,1000 2165,1186 2090,1104"/></svg></div><div class="gallery-target" hidden><button class="column-hit" tabindex="-1" aria-label="Explore the passage behind the left column"></button><button class="floor-arrow" aria-label="Enter Gallery passage"><svg class="arrow-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20 1 39 19 36.9 21.2 21.6 6.8V39h-3.2V6.8L3.1 21.2 1 19Z" fill="currentColor"/></svg></button></div><nav hidden aria-label="Tour controls"><button id="back">Overview</button><span id="room-name" aria-live="polite"></span><button id="next">Next space</button></nav></main><script>
 const rooms=[["Front gallery","Front gallery",44.6,66],["Lounge","Lounge",48.9,41.5],["Passage","Passage",58.3,55],["Object room","Object room",64.3,45.7]];
 const scene=document.querySelector('.scene'),nav=document.querySelector('nav'),zones=[...scene.querySelectorAll('[data-room]')].sort((a,b)=>Number(a.dataset.room)-Number(b.dataset.room));
 let active=-1;
-zones.forEach((zone,i)=>{
-  zone.onclick=()=>show(i);
-  zone.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i)}};
+let landingEntry=zones[0];
+zones.forEach(zone=>{
+  const enter=()=>{landingEntry=zone; show(Number(zone.dataset.room))};
+  zone.onclick=enter;
+  zone.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enter()}};
 });
 let current=null;
 let incoming=null;
@@ -169,8 +176,8 @@ routeBack.classList.add('route-back');
 routeBack.setAttribute('aria-label','Return to Front gallery');
 routeBack.hidden=true;
 target.append(rightArrow,routeBack);
-const shoeImages=['shoe-corridor.webp','shoe-display.webp'];
-const shoeClips=[["gallery-fly-in.mp4", "gallery-fly-in-back.mp4"], ["footwear-fly-in.mp4", "footwear-fly-in-back.mp4"]];
+const shoeImages=['shoe-corridor.webp','shoe-display.webp','tower-view.webp'];
+const shoeClips=[["gallery-fly-in.mp4", "gallery-fly-in-back.mp4"], ["footwear-fly-in.mp4", "footwear-fly-in-back.mp4"], ["display-to-tower.mp4", "display-to-tower-back.mp4"]];
 let shoeMotion=null;
 let shoeImage=null;
 let shoeRequest=0;
@@ -256,6 +263,8 @@ async function setupPanorama(room){
     gl.drawArrays(gl.TRIANGLES,0,3);
   };
 }
+function frontArrowInset(width){return Math.max(56,width*.17)}
+function frontArrowTop(height){return Math.min(height-48,height*.907)}
 function paintLook(){
   const drawScene=renderers.get(active);
   if(!looking || !lookReady() || !drawScene) return;
@@ -265,8 +274,11 @@ function paintLook(){
   const imageWidth=Math.max(w,h*16/9),imageHeight=imageWidth*9/16;
   const lounge=active===1;
   const scale=lounge?.48*Math.max(1,w/h*9/16):.65;
-  for(const [el,x] of (lounge?[[floorArrow,.496]]:[[floorArrow,.303],[rightArrow,.74]])){
-    const a=(x-.5)*imageWidth*scale*2/h, b=(.5-(lounge?.924:.892))*imageHeight*scale*2/h;
+  const inset=frontArrowInset(w);
+  const anchors=lounge?[[floorArrow,-.004*imageWidth]]:[[floorArrow,inset-w/2],[rightArrow,w/2-inset]];
+  const dy=lounge?-.424*imageHeight:h/2-frontArrowTop(h);
+  for(const [el,dx] of anchors){
+    const a=dx*scale*2/h, b=dy*scale*2/h;
     const z=Math.cos(yaw)+a*Math.sin(yaw);
     const depth=z*Math.cos(pitch)+b*Math.sin(pitch);
     const sx=w/2+h*(a*Math.cos(yaw)-Math.sin(yaw))/(2*scale*depth);
@@ -278,12 +290,13 @@ function paintLook(){
 }
 // Horizontal limits measured from the Front Gallery and Lounge reference views.
 const yawLimits=[[-33.75,16.5],[-88.5,85]].map(pair=>pair.map(degrees=>degrees*Math.PI/180));
+const lookSensitivity=0.5;
 function look(dx,dy){
   if(!lookReady()) return;
   looking=true;
   const [left,right]=yawLimits[active];
-  yaw=Math.max(left,Math.min(right,yaw+dx));
-  pitch=Math.max(-1.2,Math.min(1.2,pitch+dy));
+  yaw=Math.max(left,Math.min(right,yaw+dx*lookSensitivity));
+  pitch=Math.max(-1.2,Math.min(1.2,pitch+dy*lookSensitivity));
   const room=active;
   if(renderers.has(room)) paintLook();
   else if(!pending.has(room)){
@@ -331,27 +344,40 @@ async function enterShoeStep(step){
   const request=++shoeRequest;
   const image=new Image();
   image.className='shoe-view';
-  image.alt=step===1?'Corridor leading to the footwear display':'Footwear displayed along the passage wall';
+  image.alt=step===3?'Display tower in the Object room':step===1?'Corridor leading to the footwear display':'Footwear displayed along the passage wall';
   image.src=shoeImages[step-1];
   try{await image.decode()}catch{return}
-  if(request!==shoeRequest || target.hidden || active!==0 || galleryEntry) return;
+  if(request!==shoeRequest || target.hidden || active===1 || active<0 || galleryEntry) return;
   const previous=shoeImage;
   target.before(image);
   shoeImage=image;
 
   previous?.remove();
-  target.dataset.shoeStep=String(step);
+  setShoeControls(step);
   passageHeader(true);
-  const name=step===1?'Gallery corridor':'Passage';
+  if(step===3){
+    const loop=document.createElement('video');
+    fog=loop;
+    loop.className='shoe-view';
+    loop.muted=loop.playsInline=loop.loop=true;
+    loop.src='object-room-fog.mp4';
+    image.after(loop);
+    loop.onplaying=()=>loop.classList.add('visible');
+    loop.play().catch(()=>{if(fog===loop) stopFog()});
+  }
+}
+function setShoeControls(step){
+  target.dataset.shoeStep=String(step);
+  const name=['Front gallery','Gallery corridor','Passage','Object room'][step];
   document.querySelector('#room-name').textContent=name;
   document.title=name+' — HELIOT EMIL Concept Store';
-  rightArrow.hidden=step===2;
+  rightArrow.hidden=step===3;
   rightArrow.style.removeProperty('left');
   rightArrow.style.removeProperty('top');
-  rightArrow.setAttribute('aria-label','Continue to footwear display');
+  rightArrow.setAttribute('aria-label',step===2?'Continue to Object room':'Continue to footwear display');
   routeBack.hidden=false;
-  routeBack.setAttribute('aria-label',step===1?'Return to Front gallery':'Return to corridor');
-  (step===1?rightArrow:routeBack).focus({preventScroll:true});
+  routeBack.setAttribute('aria-label',step===1?'Return to Front gallery':step===2?'Return to corridor':'Return to footwear display');
+  (step===3?routeBack:rightArrow).focus({preventScroll:true});
 }
 function clearShoeMotion(){
   if(!shoeMotion) return;
@@ -363,7 +389,17 @@ function clearShoeMotion(){
   clip.load();
   clip.remove();
 }
-function returnToFront(){
+async function returnToFront(){
+  if(active!==0){
+    const request=shoeRequest;
+    let front;
+    try{front=await loadLastFrame('1.mp4')}catch{clearShoeMotion();return}
+    if(request!==shoeRequest){front.remove();return}
+    current.before(front);
+    current.remove();
+    current=front;
+    active=0;
+  }
   resetShoeRoute();
   passageHeader(false);
   document.querySelector('#room-name').textContent=rooms[0][0];
@@ -372,11 +408,12 @@ function returnToFront(){
   rightArrow.focus({preventScroll:true});
 }
 function travelShoeRoute(to){
-  if(shoeMotion || target.hidden || active!==0 || galleryEntry) return;
+  if(shoeMotion || target.hidden || active===1 || active<0 || galleryEntry) return;
   const from=Number(target.dataset.shoeStep || 0);
-  if(Math.abs(to-from)!==1 || to<0 || to>2) return;
+  if(Math.abs(to-from)!==1 || to<0 || to>3) return;
   resetLook();
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+    stopFog();
     if(to===0) returnToFront(); else enterShoeStep(to);
     return;
   }
@@ -404,6 +441,7 @@ function travelShoeRoute(to){
     clip.onended=clip.onerror=null;
     target.hidden=false;
     if(to===0){returnToFront();return}
+    stopFog();
     await enterShoeStep(to);
     if(shoeMotion!==clip) return;
     clearShoeMotion();
@@ -412,12 +450,13 @@ function travelShoeRoute(to){
   clip.onended=clip.onerror=finish;
   clip.play().catch(finish);
 }
-rightArrow.onclick=()=>travelShoeRoute(target.dataset.shoeStep==='1'?2:1);
-routeBack.onclick=()=>travelShoeRoute(target.dataset.shoeStep==='2'?1:0);
+rightArrow.onclick=()=>travelShoeRoute(Number(target.dataset.shoeStep || 0)+1);
+routeBack.onclick=()=>travelShoeRoute(Number(target.dataset.shoeStep)-1);
 let passageEntry=null;
 function passageHeader(inside){
   nav.classList.toggle('passage',inside);
-  back.disabled=next.disabled=inside;
+  next.disabled=inside;
+  back.disabled=inside && !(Number(target.dataset.shoeStep)>=2);
 }
 loungeArrow.onclick=()=>{
   if(target.hidden || !galleryEntry || !current || active!==0) return;
@@ -442,14 +481,14 @@ function alignTarget(clip){
   floorArrow.setAttribute('aria-label',inLounge?'Return to Gallery passage':returning?'Return to Front gallery':'Enter Gallery passage');
   loungeArrow.style.left=Math.max(56,Math.min(width-56,(width-w)/2+w*.400))+'px';
   loungeArrow.style.top=Math.max(48,Math.min(height-48,(height-h)/2+h*.788))+'px';
-  const x=(width-w)/2+w*(returning ? .496 : .303);
-  const y=(height-h)/2+h*(returning ? .924 : .892);
+  const x=returning?(width-w)/2+w*.496:frontArrowInset(width);
+  const y=returning?(height-h)/2+h*.924:frontArrowTop(height);
   floorArrow.style.left=Math.max(56,Math.min(width-56,x))+'px';
   floorArrow.style.top=Math.max(48,Math.min(height-48,y))+'px';
   if(!target.dataset.shoeStep){
     rightArrow.hidden=active!==0 || returning;
     rightArrow.setAttribute('aria-label','Turn right into the footwear corridor');
-    rightArrow.style.left=Math.max(56,Math.min(width-56,(width-w)/2+w*.74))+'px';
+    rightArrow.style.left=(width-frontArrowInset(width))+'px';
     rightArrow.style.top=floorArrow.style.top;
   }
   // Coordinates in the full video frame, before object-fit: cover crops it.
@@ -550,7 +589,6 @@ function show(i, speed=2){
   stopFog();
   cancelAnimationFrame(rewindFrame);
   rewindFrame=0;
-  const previous=active;
   active=i;
   if(incoming){incoming.pause(); incoming.remove(); incoming=null;}
   const inside=i>=0;
@@ -560,7 +598,7 @@ function show(i, speed=2){
   document.title=(inside?rooms[i][0]:'Overview')+' — HELIOT EMIL Concept Store';
   if(!inside){
     if(current){current.pause();current.remove();current=null;}
-    if(previous>=0) zones[previous].focus();
+    landingEntry.focus();
     return;
   }
   playTransition(i,(i+1)+'.mp4',speed);
@@ -576,6 +614,13 @@ function playTransition(i,src,speed,isPassage=false){
   clip.setAttribute('aria-label',isPassage?'Left column passage':rooms[i][0]+' walkthrough');
   nav.before(clip);
   if(i===3) prepareFog(clip);
+  if(i===2 || i===3){
+    clip.addEventListener('ended',()=>{
+      if(current!==clip || rewindFrame || active!==i) return;
+      target.hidden=false;
+      setShoeControls(i);
+    });
+  }
   if(i===0 || i===1){
     clip.addEventListener('ended',()=>{
       if(current!==clip || rewindFrame || active!==i) return;
@@ -670,5 +715,5 @@ function rewindTo(destination,stopInGallery=false,stopInPassage=false){
   }
   rewindFrame=requestAnimationFrame(rewind);
 }
-back.onclick=()=>rewindTo(-1);next.onclick=()=>rewindTo((active+1)%rooms.length);onkeydown=e=>{if(e.key==='Escape' && !back.disabled)show(-1)};
+back.onclick=()=>show(-1);next.onclick=()=>rewindTo((active+1)%rooms.length);onkeydown=e=>{if(e.key==='Escape' && !back.disabled)show(-1)};
 </script></html>

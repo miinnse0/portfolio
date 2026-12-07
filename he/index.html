@@ -90,7 +90,35 @@ nav{z-index:3}
 .gallery-target[data-shoe-step="2"] .right-route{--heading:-90deg;left:var(--side-inset);top:min(91%,calc(100% - 48px))}
 .gallery-target[data-shoe-step="2"] .route-back{--heading:90deg;left:calc(100% - var(--side-inset));top:min(91%,calc(100% - 48px))}
 .gallery-target[data-shoe-step="3"] .route-back{--heading:-90deg;left:max(18.5%,56px);top:min(93%,calc(100% - 48px))}
-.front-panorama{display:none;position:absolute;inset:0;width:100%;height:100%;opacity:0;touch-action:none;cursor:grab;pointer-events:auto}.gallery-target.front-look:not([data-shoe-step]) .front-panorama{display:block}.front-panorama.looking{opacity:1}.front-panorama:active{cursor:grabbing}</style><main><div class="scene"><svg viewBox="0 0 3718 2091" aria-label="Store spaces"><defs>
+.front-panorama{display:none;position:absolute;inset:0;width:100%;height:100%;opacity:0;touch-action:none;cursor:grab;pointer-events:auto}.gallery-target.front-look:not([data-shoe-step]) .front-panorama{display:block}.front-panorama.looking{opacity:1}.front-panorama:active{cursor:grabbing}
+#store-intro{
+  position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;
+  margin:0;border:0;padding:0;background:#fff;color:#111;
+  font:400 clamp(12px,.84vw,16px)/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+#store-intro[open]{display:grid;grid-template-columns:repeat(3,1fr);
+  align-items:center;text-align:center;padding:0 5%;align-content:center;
+  grid-template-rows:repeat(3,16.667%);}
+#store-intro .intro-title{grid-column:1/-1}
+#store-intro::backdrop{background:transparent}
+@media(prefers-reduced-motion:no-preference){
+  #store-intro[open]{animation:intro-exit 250ms ease-in-out 2250ms forwards}
+  @keyframes intro-exit{to{opacity:0}}
+}
+</style>
+<dialog id="store-intro" aria-label="HELIOT EMIL VIRTUAL CONCEPT STORE">
+  <span>07</span><span>HELIOT</span><span>25</span>
+  <span class="intro-title">VIRTUAL CONCEPT STORE</span>
+  <span>13</span><span>EMIL</span><span>34</span>
+</dialog>
+<script>
+{
+  const intro=document.getElementById('store-intro');
+  intro.showModal();
+  setTimeout(()=>intro.close(),2500);
+}
+</script>
+<main><div class="scene"><svg viewBox="0 0 3718 2091" aria-label="Store spaces"><defs>
   <linearGradient id="reflected-light" x2=".75" y2="1"><stop stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#f4f1e6" stop-opacity=".16"/></linearGradient>
   <filter id="wall-bloom-0" x="327.4" y="200" width="24" height="36" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="3"/></filter>
   <filter id="wall-bloom-1" x="365.2" y="174" width="24" height="36" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="3"/></filter>
@@ -176,7 +204,7 @@ routeBack.classList.add('route-back');
 routeBack.setAttribute('aria-label','Return to Front gallery');
 routeBack.hidden=true;
 target.append(rightArrow,routeBack);
-const shoeImages=['shoe-corridor.webp','shoe-display.webp','tower-view.webp'];
+const shoeImages=['shoe-corridor.webp','shoe-display.webp?v=4k','tower-view.webp'];
 const shoeClips=[["gallery-fly-in.mp4", "gallery-fly-in-back.mp4"], ["footwear-fly-in.mp4", "footwear-fly-in-back.mp4"], ["display-to-tower.mp4", "display-to-tower-back.mp4"]];
 let shoeMotion=null;
 let shoeImage=null;
@@ -424,7 +452,7 @@ function travelShoeRoute(to){
   clip.className='shoe-view';
   clip.playsInline=true;
   clip.muted=true;
-  const speed=to<from?3:2;
+  const speed=to<from && from!==3 ? 3 : 2;
   clip.defaultPlaybackRate=speed;
   clip.src=shoeClips[Math.min(from,to)][to<from?1:0];
   clip.playbackRate=speed;
@@ -606,6 +634,8 @@ function show(i, speed=2){
 function playTransition(i,src,speed,isPassage=false){
   resetShoeRoute();
   const clip=document.createElement('video');
+  clip.defaultMuted=true;
+  clip.muted=true;
   incoming=clip;
   clip.playsInline=true;
   clip.defaultPlaybackRate=speed;
@@ -619,6 +649,7 @@ function playTransition(i,src,speed,isPassage=false){
       if(current!==clip || rewindFrame || active!==i) return;
       target.hidden=false;
       setShoeControls(i);
+      if(i===2) enterShoeStep(i);
     });
   }
   if(i===0 || i===1){

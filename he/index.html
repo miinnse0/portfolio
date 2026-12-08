@@ -33,9 +33,9 @@ nav button,nav button:hover,nav button:focus-visible{
 nav button:hover,nav button:focus-visible{text-decoration:underline;text-underline-offset:4px}
 nav button:focus-visible{outline:1px solid currentColor;outline-offset:-2px}
 #back{justify-self:start}
-#next{justify-self:end}
+
 #room-name{text-align:center;grid-column:2}
-nav.passage #back:disabled,nav.passage #next{display:none}
+nav.passage #back:disabled{display:none}
 
 
 .gallery-target{position:absolute;inset:0;z-index:1;pointer-events:none}
@@ -188,8 +188,8 @@ nav{z-index:3}
       </g>
     </g>
   </g>
-</g><polygon tabindex="0" role="button" aria-label="Enter Front gallery" data-room="0" points="1430,1190 1745,999 1745,1218 2010,1310 1780,1460 1660,1540 1300,1340"/><path class="surface-light" aria-hidden="true" transform="scale(3.95532 3.96023)" d="M410 355l12-8 11 7-10 8z M443 332l7-5 12 9-8 6z"/><polygon tabindex="0" role="button" aria-label="Enter Lounge" data-room="1" points="1668,892 1995,678 2190,739 1918,1004 1818,967 1740,1020 1668,982"/><path class="surface-light" aria-hidden="true" transform="scale(3.95532 3.96023)" d="M449.5 232c0-4 5.1-6 10-5.5s10 3 10 7-5.3 6.1-10.5 5.5-9.5-3-9.5-7z"/><polygon tabindex="0" role="button" aria-label="Enter Object room" data-room="3" points="1927,1004 2376,698 2376,963 2438,1000 2165,1186 2090,1104"/></svg></div><div class="gallery-target" hidden><span class="look-hint">SCROLL TO LOOK AROUND</span><button class="column-hit" tabindex="-1" aria-label="Explore the passage behind the left column"></button><button class="floor-arrow" aria-label="Enter Gallery passage"><svg class="arrow-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20 1 39 19 36.9 21.2 21.6 6.8V39h-3.2V6.8L3.1 21.2 1 19Z" fill="currentColor"/></svg></button></div><nav hidden aria-label="Tour controls"><button id="back">Overview</button><span id="room-name" aria-live="polite"></span><button id="next">Next space</button></nav></main><script>
-const rooms=[["Front gallery","Front gallery",44.6,66],["Lounge","Lounge",48.9,41.5],["Passage","Passage",58.3,55],["Object room","Object room",64.3,45.7]];
+</g><polygon tabindex="0" role="button" aria-label="Enter Front gallery" data-room="0" points="1430,1190 1745,999 1745,1218 2010,1310 1780,1460 1660,1540 1300,1340"/><path class="surface-light" aria-hidden="true" transform="scale(3.95532 3.96023)" d="M410 355l12-8 11 7-10 8z M443 332l7-5 12 9-8 6z"/><polygon tabindex="0" role="button" aria-label="Enter Lounge" data-room="1" points="1668,892 1995,678 2190,739 1918,1004 1818,967 1740,1020 1668,982"/><path class="surface-light" aria-hidden="true" transform="scale(3.95532 3.96023)" d="M449.5 232c0-4 5.1-6 10-5.5s10 3 10 7-5.3 6.1-10.5 5.5-9.5-3-9.5-7z"/><polygon tabindex="0" role="button" aria-label="Enter Object room" data-room="3" points="1927,1004 2376,698 2376,963 2438,1000 2165,1186 2090,1104"/></svg></div><div class="gallery-target" hidden><span class="look-hint">SCROLL TO LOOK AROUND</span><button class="column-hit" tabindex="-1" aria-label="Explore the passage behind the left column"></button><button class="floor-arrow" aria-label="Enter Gallery passage"><svg class="arrow-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20 1 39 19 36.9 21.2 21.6 6.8V39h-3.2V6.8L3.1 21.2 1 19Z" fill="currentColor"/></svg></button></div><nav hidden aria-label="Tour controls"><button id="back">Overview</button><span id="room-name" aria-live="polite"></span></nav></main><script>
+const rooms=[["Front gallery","Front gallery",44.6,66],["Lounge","Lounge",48.9,41.5],["SHOE DISPLAY","SHOE DISPLAY",58.3,55],["Object room","Object room",64.3,45.7]];
 const scene=document.querySelector('.scene'),nav=document.querySelector('nav'),zones=[...scene.querySelectorAll('[data-room]')].sort((a,b)=>Number(a.dataset.room)-Number(b.dataset.room));
 let active=-1;
 let landingEntry=zones[0];
@@ -464,8 +464,8 @@ async function enterShoeStep(step){
 function setShoeControls(step){
   target.dataset.shoeStep=String(step);
   if(step===3) panorama.setAttribute('aria-label','Look around Object room. Scroll, drag or use the left and right arrow keys.');
-  const name=['Front gallery','Gallery corridor','Passage','Object room'][step];
-  document.querySelector('#room-name').textContent=name;
+  const name=['Front gallery','Gallery corridor',rooms[2][0],'Object room'][step];
+  document.querySelector('#room-name').textContent=step===1?'':name;
   document.title=name+' — HELIOT EMIL Concept Store';
   rightArrow.hidden=step===3;
   rightArrow.style.removeProperty('left');
@@ -552,7 +552,6 @@ routeBack.onclick=()=>travelShoeRoute(Number(target.dataset.shoeStep)-1);
 let passageEntry=null;
 function passageHeader(inside){
   nav.classList.toggle('passage',inside);
-  next.disabled=inside;
   back.disabled=inside && !(Number(target.dataset.shoeStep)>=2);
 }
 loungeArrow.onclick=()=>{
@@ -609,7 +608,7 @@ floorArrow.onclick=passageButton.onclick=()=>{
   }
   galleryEntry=current;
   passageHeader(true);
-  document.querySelector('#room-name').textContent='Gallery passage';
+  document.querySelector('#room-name').textContent='';
   playTransition(0,'front-gallery-passage.mp4',2,true);
 };
 // A direct overview-to-lounge visit has no passage frames in its history.
@@ -770,7 +769,7 @@ function rewindTo(destination,stopInGallery=false,stopInPassage=false){
       if(stopInPassage){
         active=0;
         passageHeader(true);
-        document.querySelector('#room-name').textContent='Gallery passage';
+        document.querySelector('#room-name').textContent='';
         document.title='Gallery passage — HELIOT EMIL Concept Store';
         target.hidden=false;
         alignTarget(current);
@@ -836,6 +835,5 @@ async function returnToOverview(){
   rewindTo(-1);
 }
 back.onclick=returnToOverview;
-next.onclick=()=>rewindTo((active+1)%rooms.length);
 onkeydown=e=>{if(e.key==='Escape') returnToOverview()};
 </script></html>

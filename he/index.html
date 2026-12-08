@@ -120,6 +120,7 @@ nav{z-index:3}
 @keyframes look-hint-pulse{0%,100%{opacity:0}35%,65%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.gallery-target .look-hint{animation:look-hint-steady 4.5s linear 1.5s 1!important}}
 @keyframes look-hint-steady{from,to{opacity:1}}
+#ambient-toggle{position:fixed;right:12px;bottom:max(10px,env(safe-area-inset-bottom));z-index:5;padding:8px;border:0;background:transparent;color:#f2f2f0;text-shadow:0 1px 3px #333;font:400 12px "Helvetica Neue",Arial,sans-serif}
 </style>
 <dialog id="store-intro" aria-label="HELIOT EMIL VIRTUAL CONCEPT STORE">
   <span>07</span><span>HELIOT</span><span>25</span>
@@ -189,6 +190,32 @@ nav{z-index:3}
     </g>
   </g>
 </g><polygon tabindex="0" role="button" aria-label="Enter Front gallery" data-room="0" points="1430,1190 1745,999 1745,1218 2010,1310 1780,1460 1660,1540 1300,1340"/><path class="surface-light" aria-hidden="true" transform="scale(3.95532 3.96023)" d="M410 355l12-8 11 7-10 8z M443 332l7-5 12 9-8 6z"/><polygon tabindex="0" role="button" aria-label="Enter Lounge" data-room="1" points="1668,892 1995,678 2190,739 1918,1004 1818,967 1740,1020 1668,982"/><path class="surface-light" aria-hidden="true" transform="scale(3.95532 3.96023)" d="M449.5 232c0-4 5.1-6 10-5.5s10 3 10 7-5.3 6.1-10.5 5.5-9.5-3-9.5-7z"/><polygon tabindex="0" role="button" aria-label="Enter Object room" data-room="3" points="1927,1004 2376,698 2376,963 2438,1000 2165,1186 2090,1104"/></svg></div><div class="gallery-target" hidden><span class="look-hint">SCROLL TO LOOK AROUND</span><button class="column-hit" tabindex="-1" aria-label="Explore the passage behind the left column"></button><button class="floor-arrow" aria-label="Enter Gallery passage"><svg class="arrow-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20 1 39 19 36.9 21.2 21.6 6.8V39h-3.2V6.8L3.1 21.2 1 19Z" fill="currentColor"/></svg></button></div><nav hidden aria-label="Tour controls"><button id="back">Overview</button><span id="room-name" aria-live="polite"></span></nav></main><script>
+const ambience=new Audio("store-ambience.m4a");
+ambience.loop=true;
+const soundToggle=document.createElement('button');
+soundToggle.id='ambient-toggle';
+soundToggle.type='button';
+soundToggle.setAttribute('aria-label','Ambient sound');
+function updateSoundToggle(){
+  soundToggle.textContent=ambience.paused?'SOUND OFF':'SOUND ON';
+  soundToggle.setAttribute('aria-pressed',String(!ambience.paused));
+}
+function startAmbience(){
+  ambience.play().catch(updateSoundToggle);
+}
+ambience.onplay=ambience.onpause=updateSoundToggle;
+updateSoundToggle();
+document.body.append(soundToggle);
+soundToggle.onclick=()=>{
+  document.removeEventListener('click',startOnInteraction,true);
+  if(ambience.paused) startAmbience(); else ambience.pause();
+};
+function startOnInteraction(event){
+  if(event.target===soundToggle) return;
+  document.removeEventListener('click',startOnInteraction,true);
+  startAmbience();
+}
+document.addEventListener('click',startOnInteraction,true);
 const rooms=[["Front gallery","Front gallery",44.6,66],["Lounge","Lounge",48.9,41.5],["SHOE DISPLAY","SHOE DISPLAY",58.3,55],["Object room","Object room",64.3,45.7]];
 const scene=document.querySelector('.scene'),nav=document.querySelector('nav'),zones=[...scene.querySelectorAll('[data-room]')].sort((a,b)=>Number(a.dataset.room)-Number(b.dataset.room));
 let active=-1;

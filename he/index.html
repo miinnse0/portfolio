@@ -196,26 +196,33 @@ const soundToggle=document.createElement('button');
 soundToggle.id='ambient-toggle';
 soundToggle.type='button';
 soundToggle.setAttribute('aria-label','Ambient sound');
+let soundEnabled=true;
 function updateSoundToggle(){
-  soundToggle.textContent=ambience.paused?'SOUND OFF':'SOUND ON';
-  soundToggle.setAttribute('aria-pressed',String(!ambience.paused));
+  soundToggle.textContent=soundEnabled?'SOUND ON':'SOUND OFF';
+  soundToggle.setAttribute('aria-pressed',String(soundEnabled));
 }
 function startAmbience(){
-  ambience.play().catch(updateSoundToggle);
+  if(soundEnabled && ambience.paused){
+    ambience.play().catch(error=>{
+      if(error.name==='NotAllowedError' || error.name==='AbortError') return;
+      soundEnabled=false;
+      updateSoundToggle();
+    });
+  }
 }
-ambience.onplay=ambience.onpause=updateSoundToggle;
 updateSoundToggle();
 document.body.append(soundToggle);
 soundToggle.onclick=()=>{
-  document.removeEventListener('click',startOnInteraction,true);
-  if(ambience.paused) startAmbience(); else ambience.pause();
+  soundEnabled=!soundEnabled;
+  updateSoundToggle();
+  if(soundEnabled) startAmbience(); else ambience.pause();
 };
-function startOnInteraction(event){
-  if(event.target===soundToggle) return;
-  document.removeEventListener('click',startOnInteraction,true);
-  startAmbience();
+function resumeOnInteraction(event){
+  if(event.target!==soundToggle) startAmbience();
 }
-document.addEventListener('click',startOnInteraction,true);
+document.addEventListener('click',resumeOnInteraction,true);
+document.addEventListener('keydown',resumeOnInteraction,true);
+startAmbience();
 const rooms=[["Front gallery","Front gallery",44.6,66],["Lounge","Lounge",48.9,41.5],["SHOE DISPLAY","SHOE DISPLAY",58.3,55],["Object room","Object room",64.3,45.7]];
 const scene=document.querySelector('.scene'),nav=document.querySelector('nav'),zones=[...scene.querySelectorAll('[data-room]')].sort((a,b)=>Number(a.dataset.room)-Number(b.dataset.room));
 let active=-1;

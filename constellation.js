@@ -64,6 +64,21 @@
   "Spatial research \u2014 study 09"
  ]
 };
+ const mapPreviews={
+  "assets/burberry/3.jpg":"assets/web/map-burberry-3.webp",
+  "assets/ferrari/6.jpeg":"assets/web/map-ferrari-6.webp",
+  "assets/home-previews/heliot-interior-column.webp":"assets/web/map-home-previews-heliot-interior-column.webp",
+  "assets/home-previews/komune-storefront.webp":"assets/web/map-home-previews-komune-storefront.webp",
+  "assets/home-previews/matsuyama-2.webp":"assets/web/map-home-previews-matsuyama-2.webp",
+  "assets/home-previews/photography-curation-163-preview.webp":"assets/web/map-home-previews-photography-curation-163-preview.webp",
+  "assets/home-previews/photography-curation-179-preview.webp":"assets/web/map-home-previews-photography-curation-179-preview.webp",
+  "assets/home-previews/photography-curation-190-preview.webp":"assets/web/map-home-previews-photography-curation-190-preview.webp",
+  "assets/home-previews/photography-curation-212-preview.webp":"assets/web/map-home-previews-photography-curation-212-preview.webp",
+  "assets/home-previews/research-community-curated-4-preview.webp":"assets/web/map-home-previews-research-community-curated-4-preview.webp",
+  "assets/home-previews/research-fashion-curated-4-preview.webp":"assets/web/map-home-previews-research-fashion-curated-4-preview.webp",
+  "assets/home-previews/research-spatial-curated-9-preview.webp":"assets/web/map-home-previews-research-spatial-curated-9-preview.webp",
+  "assets/home-previews/stage-elevation.webp":"assets/web/map-home-previews-stage-elevation.webp"
+ };
  const positions = [
   [468,85,58,52,'spatial',2,2.4,-2],[278,158,176,108,'spatial',2,0,3],
   [233,295,61,44,'research',4,.5,-2],[444,300,67,42,'spatial',5,.3,0],
@@ -97,6 +112,7 @@
   const cards=positions.map(([x,y,w,h,cat,n,blur,rotation],i)=>{
    const [assetKey,title,source]=galleryCuts[i]||[`${cat}-${n}`,cat==='spatial'?projects[n-1][0]:`${pageNames[cat]} — ${String(n).padStart(2,'0')}`];
    const imageSrc=source||(cat==='spatial'&&n===6?'assets/burberry/3.jpg':`assets/home-previews/${assetKey}.webp`);
+   const compact=i===19?'srcset="assets/web/map-compact-storefront.webp 840w, '+mapPreviews[imageSrc]+' 1440w" sizes="(max-width:650px) 65vw, 40vw"':'';
    let surface='';
    if(spherePreview){
     const u=(x+w/2-768)/768,v=(y+h/2-512)/512;
@@ -127,7 +143,7 @@
     if(nearest){x=nearest.x-w/2;y=nearest.y-h/2;}
     mobileOccupied.push({x:x+w/2,y:y+h/2,halfWidth,halfHeight});
    }
-   return `<div class="photo-orbit" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;--gather-x:${worldWidth/2-x-w/2}px;--gather-y:${worldHeight/2-y-h/2}px;--float-x:${4+(i%4)*2}px;--float-y:${6+(i%5)*2}px;--float-duration:${(17+(i%7)*2)/(1.15*1.15)}s;--float-delay:-${i*.93}s">${surface}<button class="float-photo ${i===19?'featured':''}" data-card="${i}" data-photo-category="${cat}" aria-label="Enlarge ${esc(title)}" style="--blur:${blur}px;--rotation:${rotation}deg;--opacity:${blur>1?.78:1}"><img src="${imageSrc}" alt="${esc(title)}" draggable="false" decoding="async"></button>${surface?'</div>':''}</div>`;
+   return `<div class="photo-orbit" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;--gather-x:${worldWidth/2-x-w/2}px;--gather-y:${worldHeight/2-y-h/2}px;--float-x:${4+(i%4)*2}px;--float-y:${6+(i%5)*2}px;--float-duration:${(17+(i%7)*2)/(1.15*1.15)}s;--float-delay:-${i*.93}s">${surface}<button class="float-photo ${i===19?'featured':''}" data-card="${i}" data-photo-category="${cat}" aria-label="Enlarge ${esc(title)}" style="--blur:${blur}px;--rotation:${rotation}deg;--opacity:${blur>1?.78:1}"><img ${compact} src="${mapPreviews[imageSrc]||imageSrc}" data-full="${imageSrc}" fetchpriority="${i===19?'high':(i===4||i===28?'auto':'low')}" alt="${esc(title)}" draggable="false" decoding="async"></button>${surface?'</div>':''}</div>`;
   }).join('');
   const nodes=[['Spatial','Spatial Design',175,368,'#D9392F'],['Photography','Photography',1123,220,'#FACF4F'],['Research','Research',443,749,'#34984B'],['About','About',1063,843,'#47579D']].map(([label,page,x,y,color],i)=>{[x,y]=(mobileLayout?mobileNodePositions:nodePositions)[i];return `<button class="category-node" ${label==='About'?'data-page="About"':`data-category="${label.toLowerCase()}" aria-pressed="false"`} aria-label="${label}" style="left:${x-26}px;top:${y-26}px;--node-color:${color}"><span class="node-disc" aria-hidden="true"></span><span class="node-label" aria-hidden="true">${label}</span></button>`;}).join('');
   return `<section class="constellation ${mobileLayout?'mobile-map':''}" aria-label="Portfolio constellation — drag to explore; use controls to zoom" tabindex="0"><div class="constellation-stage" style="width:${worldWidth}px;height:${worldHeight}px"><img class="constellation-lines" src="constellation-lines.svg" alt=""><svg class="category-connections" viewBox="0 0 ${worldWidth} ${worldHeight}" aria-hidden="true"></svg>${spherePreview?sphereMeridians:''}${cards}${nodes}</div><div class="constellation-help">Drag / swipe to explore</div><div class="constellation-controls"><span class="zoom-copy">Scroll to zoom</span><button data-zoom="out" aria-label="Zoom out">−</button><button data-zoom="reset" class="reset" aria-label="Reset view">Reset</button><button data-zoom="in" aria-label="Zoom in">+</button></div></section>`;
@@ -237,14 +253,27 @@
    scene.classList.toggle('can-pan',ratio>1.0001);
   }
   function smooth(){constrain();if(!frame){lastTime=performance.now();frame=requestAnimationFrame(advance);}}
-  function reset(){
+  const featured=scene.querySelector('.featured').closest('.photo-orbit');
+  let overview=false;
+  function positionView(){
    cancelAnimationFrame(frame);frame=0;
-   base=Math.min(scene.clientWidth/worldWidth,(scene.clientHeight-(mobileLayout?150:0))/worldHeight);
-   scale=targetScale=base*.925;dx=targetX=(scene.clientWidth-worldWidth*scale)/2;dy=targetY=(scene.clientHeight-worldHeight*scale)/2;constrain();paint();
+   const width=scene.clientWidth,height=scene.clientHeight;
+   base=Math.min(width/worldWidth,Math.max(1,height-(mobileLayout?150:0))/worldHeight);
+   // Open on the storefront at 270% of the full-map view.
+   const focusX=overview?worldWidth/2:featured.offsetLeft+featured.offsetWidth/2;
+   const focusY=overview?worldHeight/2:featured.offsetTop+featured.offsetHeight/2;
+   targetScale=base*.925*(overview?1:2.7);
+   targetX=width/2-focusX*targetScale;
+   targetY=height*(overview ? .5 : .46)-focusY*targetScale;
+   constrain();
+   scale=targetScale;dx=targetX;dy=targetY;
+   paint();
   }
+  function reset(){overview=true;positionView();}
   function zoom(factor,cx=scene.clientWidth/2,cy=scene.clientHeight/2){
    // Reference screenshot: map width is approximately 92.5% of the fitted canvas.
    const next=Math.max(base*.925,Math.min(base*2.8,targetScale*factor));
+   overview=next===base*.925;
    targetX=cx-(cx-targetX)*next/targetScale;targetY=cy-(cy-targetY)*next/targetScale;targetScale=next;smooth();
   }
   function pan(x,y){targetX+=x;targetY+=y;smooth();}
@@ -267,7 +296,7 @@
   },{passive:false});
   scene.addEventListener('click',e=>{const b=e.target.closest('[data-zoom]');if(b){if(b.dataset.zoom==='reset'){selectCategory('');reset();}else zoom(b.dataset.zoom==='in'?1.2:1/1.2);}});
   scene.addEventListener('keydown',e=>{if(e.target!==scene)return;if(e.key==='0')reset();else if(e.key==='+'||e.key==='=')zoom(1.2);else if(e.key==='-')zoom(1/1.2);else if(e.key.startsWith('Arrow')){e.preventDefault();pan(e.key==='ArrowLeft'?40:e.key==='ArrowRight'?-40:0,e.key==='ArrowUp'?40:e.key==='ArrowDown'?-40:0);}});
-  const resize=new ResizeObserver(reset);resize.observe(scene);reset();
+  const resize=new ResizeObserver(positionView);resize.observe(scene);positionView();
   const imageViewer=document.createElement('dialog');
   imageViewer.className='constellation-lightbox';
   imageViewer.setAttribute('aria-label','Enlarged photograph');
@@ -290,6 +319,11 @@
    if(!isAbout){
     const image=trigger.querySelector('img');
     enlarged.src=image.currentSrc||image.src;enlarged.alt=image.alt;
+    if(image.dataset.full!==image.getAttribute('src')){
+     const full=new Image();
+     full.onload=()=>{if(imageViewer.open&&imageTrigger===trigger)enlarged.src=full.src;};
+     full.src=image.dataset.full;
+    }
    }
    scene.classList.add('image-open');imageViewer.classList.remove('is-visible');imageViewer.showModal();
    openFrame=requestAnimationFrame(()=>{openFrame=requestAnimationFrame(()=>{if(imageViewer.open)imageViewer.classList.add('is-visible');});});
@@ -313,7 +347,9 @@
   function motionPreference(){if(reduced.matches){animations.forEach(a=>a.cancel());scene.classList.add('is-ready');}}
   reduced.addEventListener('change',motionPreference);
   async function reveal(){
-   await Promise.all([...scene.querySelectorAll('.float-photo img')].map(img=>img.decode().catch(()=>{})));
+   // Let the lead photo start the sequence without waiting for the whole map.
+   const lead=scene.querySelector('.featured img');
+   if(lead?.decode)await Promise.race([lead.decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,350))]);
    if(disposed)return;
    if(reduced.matches){scene.classList.add('is-ready');return;}
    scene.classList.add('is-ready');
